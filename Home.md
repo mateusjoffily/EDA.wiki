@@ -1,7 +1,7 @@
 # EDA Toolbox
 ________________________________________________________________________________________________________________________________
 
-EDA is a [[MATLAB|http://en.wikipedia.org/wiki/MATLAB]] toolbox for Electrodermal Activity (EDA) analysis developed Mateus Joffily. The toolbox is composed of several independent functions for preprocessing and analyzing EDA data.
+EDA is a [[MATLAB|http://en.wikipedia.org/wiki/MATLAB]] toolbox for Electrodermal Activity (EDA) analysis. The toolbox is composed of several independent functions for preprocessing and analyzing EDA data.
 
 To start using the toolbox, run the script eda_script from MATLAB. 
 

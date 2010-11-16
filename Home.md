@@ -8,6 +8,7 @@ The following sections consists of the most up-to-date documentation about EDA T
 * Getting Started *(under construction)*
 * Download and Installation
 * Compatibility and requirements
+* Development history
 
 ## Getting started
 
@@ -22,3 +23,8 @@ To install EDA Toolbox, extract the content of the downloaded *.zip file to a fo
 ## Compatibility and Requirements
 
 EDA Toolbox has been developed on Matlab 7.5 (R2007b) under Windows XP operating system. It requires Matlab Signal Processing toolbox to be installed.
+
+## Development history
+EDA Toolbox has been developed by Mateus Joffily during various stages with financial support from Federal University of Rio de Janeiro (UFRJ, Brazil), National Council of Scientific and Technological Development (CNPq, Brazil), Cognitive Neuroscience Centre (CNC, France), National Center for Scientific Research (CNRS, France) and Center for Mind/Brain Sciences (CIMeC, Italy).
+
+For further information, comments, suggestions, bug report and developing collaboration contact [[mateusjoffily@gmail.com|mailto:mateusjoffily@gmail.com]].

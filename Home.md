@@ -3,7 +3,7 @@ ________________________________________________________________________________
 
 EDA is a [[Matlab|http://en.wikipedia.org/wiki/MATLAB]] toolbox distributed under the free [[GNU GPL|http://en.wikipedia.org/wiki/GPL]] license for [[Electrodermal Activity|http://en.wikipedia.org/wiki/Skin_conductance]] (EDA) preprocessing and analysis. The EDA Toolbox allows users to import data from standard acquisition system manufacturers ([[Biopac|http://www.biopac.com/index.asp]] and [[BrainProducts|http://www.brainproducts.com/index.php]]), preprocess, analyze and generated outputs of descriptive statistics using Matlab batch scripts (e.g. [[eda_script.m|https://github.com/mateusjoffily/EDA/blob/master/eda_script.m]]) or through its own graphical user interface ([[eda_gui.m|https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m]]).
 
-The following sections consists of the most up-to-date documentation about EDA Toolbox.
+The following sections consist of the most up-to-date documentation about EDA Toolbox.
 
 * Getting Started *(under construction)*
 * Download and Installation

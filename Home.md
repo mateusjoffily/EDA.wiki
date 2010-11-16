@@ -27,4 +27,4 @@ EDA Toolbox has been developed on Matlab 7.5 (R2007b) under Windows XP operating
 ## Development history
 EDA Toolbox has been developed by Mateus Joffily during various stages with financial support from Federal University of Rio de Janeiro (UFRJ, Brazil), National Council of Scientific and Technological Development (CNPq, Brazil), Cognitive Neuroscience Centre (CNC, France), National Center for Scientific Research (CNRS, France) and Center for Mind/Brain Sciences (CIMeC, Italy).
 
-For further information, comments, suggestions, bug report and developing collaboration contact [[mateusjoffily@gmail.com|mailto:mateusjoffily@gmail.com]].
+For further information, comments, suggestions, bug report or developing collaboration contact mateusjoffily@gmail.com.

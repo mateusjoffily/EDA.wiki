@@ -5,7 +5,7 @@ EDA is a [[Matlab|http://en.wikipedia.org/wiki/MATLAB]] toolbox distributed unde
 
 Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein (1992, p.136) terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file with the definition of the experimental conditions (i.e. names, onsets and durations) is also provided, the program measures the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event grouped by conditions.
 
-The following sections consist of the most up-to-date documentation about EDA Toolbox.
+The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
 * Getting Started *(under construction)*
     * Data File Conversion
@@ -16,7 +16,7 @@ The following sections consist of the most up-to-date documentation about EDA To
     * Visual inspection and manual removal of spurious responses 
     * Descriptive statistics output
 * Download and Installation
-* Compatibility and requirements
+* Compatibility and Requirements
 * Development History
 * References
 

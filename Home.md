@@ -30,7 +30,7 @@ First, input data file should be converted from the native acquisition system fi
 **data** - m-by-n matrix of EDA data (m channels by n samples)<br>
 **fs**     - EDA sampling rate (Hz)
 
-These variables will be the input for most EDA Toolbox functions. Although, **data** matrix may contain more than one row (i.e. acquisition channel), the program will process only one row per time. 
+These variables will be the input for most EDA Toolbox functions. Although, **data** matrix may contain more than one row (i.e. acquisition channels), the program will process only one row per time. 
 
 How to:
 

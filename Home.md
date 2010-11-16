@@ -22,7 +22,7 @@ The following sections consist of the most up-to-date documentation about EDA To
 
 ## Getting started
 
-EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard EDA data analysis is available in [[eda_script.m|https://github.com/mateusjoffily/EDA/blob/master/eda_script.m]]. If you chose to use the GUI, run `eda_gui` from Matlab command line. This will open the EDA Toolbox GUI and all the functions can be executed from the menu interface. Sometimes, the command line option will allow for more fine tunning of the functions arguments. The preprocessing and analysis of EDA signal involve some standard procedures that are described below.
+EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard EDA data analysis is available in [[eda_script.m|https://github.com/mateusjoffily/EDA/blob/master/eda_script.m]]. If you chose to use the GUI, run `eda_gui` from the Matlab command line. This will open the EDA Toolbox GUI and all the functions can be directly executed from the interface. Sometimes, the command line option will allow for a broader definition of the functions arguments. The preprocessing and analysis of EDA signal involve some standard procedures that are described below.
 
 ### Data File Conversion
 First, input data file should be converted from the native acquisition system file format to Matlab. The final Matlab file (\*.mat) must contain, at least, two variables named:

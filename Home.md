@@ -30,8 +30,6 @@ First, input data file should be converted from the native acquisition system fi
 **data** - m-by-n matrix of EDA data (m channels by n samples)<br>
 **fs**     - EDA sampling rate (Hz)
 
-These variables will be the input of most EDA Toolbox functions.
-
 How to:
 
 * using the command line:

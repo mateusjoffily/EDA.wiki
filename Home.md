@@ -9,7 +9,7 @@ The following sections consists of the most up-to-date documentation about EDA T
 * Download and Installation
 * Compatibility and requirements
 
-## Getting started
+## Getting started<br>
 ______________________________________________________________________________________________________________________________
 To start using the toolbox, run the script [[eda_script|https://github.com/mateusjoffily/EDA/blob/master/eda_script.m]] from [[Matlab|http://en.wikipedia.org/wiki/MATLAB]]. For a description of file formats and input parameters, read the inline comments in [[eda_script.m|https://github.com/mateusjoffily/EDA/blob/master/eda_script.m]] or use the functions help.
 

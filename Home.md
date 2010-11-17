@@ -39,6 +39,7 @@ First, input data file should be converted from the native acquisition system fi
  data  % m-by-n matrix of EDA data (m channels by n samples)
  fs    % EDA sampling rate (Hz)
 ```
+If you already have your EDA signal stored in a matrix named `data` and its sampling rate in a variable named `fs`, you can skip this section.
 
 * Using the command line:
 

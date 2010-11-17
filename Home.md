@@ -3,7 +3,7 @@ ________________________________________________________________________________
 
 EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics with Matlab batch scripts (e.g. [eda_script.m][]) or its own graphical user interface ([eda_gui.m][]).
 
-Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein (1992, p.136) terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the definition of the experimental conditions (i.e. names, onsets and durations) is also provided, the program will measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
+Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to [Bucsein][] (1992, p.136) terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the definition of the experimental conditions (i.e. names, onsets and durations) is also provided, the program will measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
@@ -82,3 +82,4 @@ For further information, comments, suggestions, bug report or developing collabo
 [eda_script.m]: (https://github.com/mateusjoffily/EDA/blob/master/eda_script.m)
 [acq2mat.m]: (https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m)
 [vhdmr2mat.m]: (https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m)
+[Bucsein]: #_References

@@ -20,6 +20,8 @@ The following sections consist of the most up-to-date documentation about EDA To
 * [Development History][]
 * [References][]
 
+**Note**: This document is published as a [wiki][] so that it can be edited by everyone. Please feel free to edit it for any improvements you feel are needed. I can always revert changes if I think it's necessary.
+
 ## <a name="getting_started" />Getting Started</a>
 
 EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard analysis is available in [eda_script.m][]. If you chose to use the GUI, run 
@@ -106,5 +108,6 @@ For further information, comments, suggestions or bug report contact <mateusjoff
 [Compatibility and Requirements]:    https://github.com/mateusjoffily/EDA/wiki/Home#compatibility_requirements
 [Development History]:                    https://github.com/mateusjoffily/EDA/wiki/Home#development_history
 [References]:                                  https://github.com/mateusjoffily/EDA/wiki/Home#references
+[wiki]:                                             http://en.wikipedia.org/wiki/Wiki
 
 [1]:                                                https://github.com/mateusjoffily/EDA/wiki/Home#ref_bucsein1992

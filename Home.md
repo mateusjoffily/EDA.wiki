@@ -36,10 +36,9 @@ First, input data file should be converted from the native acquisition system fi
  fs    % EDA sampling rate (Hz)
 ```
 
-How to:
+Using the command line:
 
-* using the command line:
-    * EDA Toolbox offers two functions for this purpose. One to convert files from Biopac Acknowledge format (\*.acq) ([acq2mat.m][]) and another to convert from Brain Products Vision Recorder format (\*.vhdmr) ([vhdmr2mat.m][]) to Matlab format (*.mat). In Matlab, type 
+* EDA Toolbox offers two functions for this purpose. One to convert files from Biopac Acknowledge format (\*.acq) ([acq2mat.m][]) and another to convert from Brain Products Vision Recorder format (\*.vhdmr) ([vhdmr2mat.m][]) to Matlab format (*.mat). In Matlab, type 
 
       `>> help acq2mat` 
 
@@ -49,16 +48,17 @@ How to:
 
       for more information on how to use these functions.
 
-* using the GUI:
-    * From the menu in the top of the GUI window, select **File > Import from File > Data**.
+Using the GUI:
+
+* From the menu in the top of the GUI window, select **File > Import from File > Data**.
 
 ### <a name="low_pass_filtering" />Low-pass Filtering</a>
 
-### <a name="downsampling" />Downsampling</a>
+### <a name="downsampling" />Downsampling</a> (*optional*)
  
 ### <a name="automatic_edr_detection" />Automatic Detection of Electrodermal Responses (EDR)</a>
  
-### <a name="automatic_edl_measurement" />Automatic Measurement of Electrodermal Level (EDL)</a>
+### <a name="automatic_edl_measurement" />Automatic Measurement of Electrodermal Level (EDL)</a> (*optional*)
 
 ### <a name="visual_inspection" />Visual Inspection and Manual Removal of Spurious Responses</a>
  

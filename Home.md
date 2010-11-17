@@ -1,7 +1,7 @@
 #EDA Toolbox
 ______________________________________________________________________________________________________________________________
 
-EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics with Matlab batch scripts (e.g. [eda_script.m][]) or its own graphical user interface ([eda_gui.m][]).
+EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics with Matlab batch scripts (e.g. [eda_script.m][]) or through its own graphical user interface ([eda_gui.m][]).
 
 Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to [Bucsein][] (1992, p.136) terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the definition of the experimental conditions (i.e. names, onsets and durations) is also provided, the program will measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
 
@@ -11,8 +11,8 @@ The following sections consist of the most up-to-date documentation about EDA To
     * [Data File Conversion][]
     * [Low-pass Filtering][]
     * [Downsampling][] (*optional*)
-    * [Automatic detection of Electrodermal Responses][] (EDR)
-    * [Automatic measurement of Electrodermal Level][] (EDL) (*optional*)
+    * [Automatic detection of Electrodermal Responses (EDR)][]
+    * [Automatic measurement of Electrodermal Level (EDL)][] (*optional*)
     * [Visual inspection and manual removal of spurious responses][] 
     * [Descriptive statistics output][]
 * [Download and Installation][]
@@ -52,6 +52,18 @@ How to:
 * using the GUI:
     * From the menu in the top of the GUI window, select **File > Import from File > Data**.
 
+### <a name="low_pass_filtering" />Low-pass Filtering</a>
+
+### <a name="downsampling" />Downsampling</a>
+ 
+### <a name="automatic_edr_detection" />Automatic detection of Electrodermal Responses (EDR)</a>
+ 
+### <a name="automatic_edl_measurement" />Automatic measurement of Electrodermal Level (EDL)</a>
+
+### <a name="visual_inspection" />Visual inspection and manual removal of spurious responses</a>
+ 
+### <a name="descriptive_statistics" />Descriptive statistics output</a>
+
 ## <a name="download_installation" />Download and Installation</a>
 
 The last version of EDA Toolbox can be downloaded from [[https://github.com/mateusjoffily/EDA]]. 
@@ -67,7 +79,7 @@ EDA Toolbox has been developed on Matlab 7.5 (R2007b) under Windows XP operating
 ## <a name="development_history" />Development History</a>
 EDA Toolbox has been developed by Mateus Joffily during various stages with financial support from Federal University of Rio de Janeiro (UFRJ, Brazil), National Council of Scientific and Technological Development (CNPq, Brazil), Cognitive Neuroscience Centre (CNC, France), National Center for Scientific Research (CNRS, France) and Center for Mind/Brain Sciences (CIMeC, Italy).
 
-For further information, comments, suggestions, bug report or developing collaboration contact <mateusjoffily@gmail.com>.
+For further information, comments, suggestions or bug report contact <mateusjoffily@gmail.com>.
 
 ## <a name="references" />References</a>
 1. Boucsein, W. (1992). Electrodermal Activity. New York: Plenum Press. 460 pages, ISBN-10: 0306442140, ISBN-13: 978-0306442148.
@@ -84,6 +96,12 @@ For further information, comments, suggestions, bug report or developing collabo
 [vhdmr2mat.m]:                              https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m
 [Getting Started]:                            https://github.com/mateusjoffily/EDA/wiki/Home#getting_started
 [Data File Conversion]:                    https://github.com/mateusjoffily/EDA/wiki/Home#data_file_conversion
+[Low-pass Filtering]:                                                                   https://github.com/mateusjoffily/EDA/wiki/Home#low_pass_filtering
+[Downsampling]:                                                                        https://github.com/mateusjoffily/EDA/wiki/Home#downsampling
+[Automatic detection of Electrodermal Responses (EDR)]:             https://github.com/mateusjoffily/EDA/wiki/Home#automatic_edr_detection
+[Automatic measurement of Electrodermal Level (EDL)]:               https://github.com/mateusjoffily/EDA/wiki/Home#automatic_edl_measurement
+[Visual inspection and manual removal of spurious responses]:     https://github.com/mateusjoffily/EDA/wiki/Home#visual_inspection
+[Descriptive statistics output]:                                                    https://github.com/mateusjoffily/EDA/wiki/Home#descriptive_statistics
 [Download and Installation]:             https://github.com/mateusjoffily/EDA/wiki/Home#download_installation
 [Compatibility and Requirements]:    https://github.com/mateusjoffily/EDA/wiki/Home#compatibility_requirements
 [Development History]:                    https://github.com/mateusjoffily/EDA/wiki/Home#development_history

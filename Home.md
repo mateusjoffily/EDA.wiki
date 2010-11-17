@@ -37,15 +37,15 @@ First, input data file should be converted from the native acquisition system fi
 How to:
 
 * using the command line:
-    * EDA Toolbox offers two scripts for this purpose. One to convert files from Biopac Acknowledge format (\*.acq) ([[acq2mat.m|https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m]]) and another to convert from Brain Products Vision Recorder format (\*.vhdmr) ([[vhdmr2mat.m|https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m]]). In Matlab, type 
+    * EDA Toolbox offers two functions for this purpose. One to convert files from Biopac Acknowledge format (\*.acq) ([[acq2mat.m|https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m]]) and another to convert from Brain Products Vision Recorder format (\*.vhdmr) ([[vhdmr2mat.m|https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m]]) to Matlab format (*.mat). In Matlab, type 
 
-`>> help acq2mat` 
+      `>> help acq2mat` 
 
-or 
+      or 
 
-`>> help vhdmr2mat` 
+      `>> help vhdmr2mat` 
 
-for more information on how to use these functions.
+      for more information on how to use these functions.
 
 * using the GUI:
     * From the menu in the top of the GUI window, select File > Import from File > Data.

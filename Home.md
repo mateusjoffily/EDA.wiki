@@ -3,7 +3,7 @@ ________________________________________________________________________________
 
 EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics with Matlab batch scripts (e.g. [eda_script.m][]) or through its own graphical user interface ([eda_gui.m][]).
 
-Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to [Bucsein][] (1992, p.136) terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the definition of the experimental conditions (i.e. names, onsets and durations) is also provided, the program will measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
+Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein<sup>[1][]</sup> terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the definition of the experimental conditions (i.e. names, onsets and durations) is also provided, the program will measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
@@ -11,10 +11,10 @@ The following sections consist of the most up-to-date documentation about EDA To
     * [Data File Conversion][]
     * [Low-pass Filtering][]
     * [Downsampling][] (*optional*)
-    * [Automatic detection of Electrodermal Responses (EDR)][]
-    * [Automatic measurement of Electrodermal Level (EDL)][] (*optional*)
-    * [Visual inspection and manual removal of spurious responses][] 
-    * [Descriptive statistics output][]
+    * [Automatic Detection of Electrodermal Responses (EDR)][]
+    * [Automatic Measurement of Electrodermal Level (EDL)][] (*optional*)
+    * [Visual Inspection and Manual Removal of Spurious Responses][] 
+    * [Descriptive Statistics][]
 * [Download and Installation][]
 * [Compatibility and Requirements][]
 * [Development History][]
@@ -22,11 +22,11 @@ The following sections consist of the most up-to-date documentation about EDA To
 
 ## <a name="getting_started" />Getting Started</a>
 
-EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard EDA data analysis is available in [eda_script.m][]. If you chose to use the GUI, run 
+EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard analysis is available in [eda_script.m][]. If you chose to use the GUI, run 
 
 `>> eda_gui` 
 
-from the Matlab command line. This will open the EDA Toolbox GUI and all the functions are directly available from the interface. In certain cases, the command line option will allow for a more flexible control of the functions arguments. The preprocessing and analysis of EDA signal involve some standard procedures that are described below.
+from the Matlab command line. This will open the EDA Toolbox GUI and all the functions are directly available from the interface. In certain cases, the command line option will allow a more flexible control over the functions arguments. The preprocessing and analysis of EDA signal involve some standard procedures that are described below.
 
 ### <a name="data_file_conversion" />Data File Conversion</a>
 First, input data file should be converted from the native acquisition system file format to Matlab. The final Matlab file (\*.mat) must contain, at least, two variables named:
@@ -56,13 +56,13 @@ How to:
 
 ### <a name="downsampling" />Downsampling</a>
  
-### <a name="automatic_edr_detection" />Automatic detection of Electrodermal Responses (EDR)</a>
+### <a name="automatic_edr_detection" />Automatic Detection of Electrodermal Responses (EDR)</a>
  
-### <a name="automatic_edl_measurement" />Automatic measurement of Electrodermal Level (EDL)</a>
+### <a name="automatic_edl_measurement" />Automatic Measurement of Electrodermal Level (EDL)</a>
 
-### <a name="visual_inspection" />Visual inspection and manual removal of spurious responses</a>
+### <a name="visual_inspection" />Visual Inspection and Manual Removal of Spurious Responses</a>
  
-### <a name="descriptive_statistics" />Descriptive statistics output</a>
+### <a name="descriptive_statistics" />Descriptive Statistics</a>
 
 ## <a name="download_installation" />Download and Installation</a>
 
@@ -82,7 +82,7 @@ EDA Toolbox has been developed by Mateus Joffily during various stages with fina
 For further information, comments, suggestions or bug report contact <mateusjoffily@gmail.com>.
 
 ## <a name="references" />References</a>
-1. Boucsein, W. (1992). Electrodermal Activity. New York: Plenum Press. 460 pages, ISBN-10: 0306442140, ISBN-13: 978-0306442148.
+1. <a name="ref_bucsein1992" /></a>Boucsein, W. (1992). Electrodermal Activity. New York: Plenum Press, p.136.
 
 [Matlab]:                                      http://en.wikipedia.org/wiki/MATLAB
 [GNU GPL]:                                 http://en.wikipedia.org/wiki/GPL
@@ -98,11 +98,13 @@ For further information, comments, suggestions or bug report contact <mateusjoff
 [Data File Conversion]:                    https://github.com/mateusjoffily/EDA/wiki/Home#data_file_conversion
 [Low-pass Filtering]:                                                                   https://github.com/mateusjoffily/EDA/wiki/Home#low_pass_filtering
 [Downsampling]:                                                                        https://github.com/mateusjoffily/EDA/wiki/Home#downsampling
-[Automatic detection of Electrodermal Responses (EDR)]:             https://github.com/mateusjoffily/EDA/wiki/Home#automatic_edr_detection
-[Automatic measurement of Electrodermal Level (EDL)]:               https://github.com/mateusjoffily/EDA/wiki/Home#automatic_edl_measurement
-[Visual inspection and manual removal of spurious responses]:     https://github.com/mateusjoffily/EDA/wiki/Home#visual_inspection
-[Descriptive statistics output]:                                                    https://github.com/mateusjoffily/EDA/wiki/Home#descriptive_statistics
+[Automatic Detection of Electrodermal Responses (EDR)]:             https://github.com/mateusjoffily/EDA/wiki/Home#automatic_edr_detection
+[Automatic Measurement of Electrodermal Level (EDL)]:               https://github.com/mateusjoffily/EDA/wiki/Home#automatic_edl_measurement
+[Visual Inspection and Manual Removal of Spurious Responses]:     https://github.com/mateusjoffily/EDA/wiki/Home#visual_inspection
+[Descriptive Statistics]:                                                    https://github.com/mateusjoffily/EDA/wiki/Home#descriptive_statistics
 [Download and Installation]:             https://github.com/mateusjoffily/EDA/wiki/Home#download_installation
 [Compatibility and Requirements]:    https://github.com/mateusjoffily/EDA/wiki/Home#compatibility_requirements
 [Development History]:                    https://github.com/mateusjoffily/EDA/wiki/Home#development_history
 [References]:                                  https://github.com/mateusjoffily/EDA/wiki/Home#references
+
+[1]:                                                https://github.com/mateusjoffily/EDA/wiki/Home#ref_bucsein1992

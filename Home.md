@@ -7,7 +7,7 @@ Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) 
 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
-* Getting Started *(under construction)*
+* [Getting Started][] *(under construction)*
     * Data File Conversion
     * Low-pass Filtering
     * Downsampling (*optional*)
@@ -20,7 +20,7 @@ The following sections consist of the most up-to-date documentation about EDA To
 * Development History
 * References
 
-## Getting started
+## <a name="getting_started" />Getting Started</a>
 
 EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard EDA data analysis is available in [eda_script.m][]. If you chose to use the GUI, run 
 
@@ -56,7 +56,7 @@ How to:
 
 The last version of EDA Toolbox can be downloaded from [[https://github.com/mateusjoffily/EDA]]. 
 
-To install EDA Toolbox, extract the content of the downloaded *.zip file to a folder and add this folder to your Matlab search path. In Matlab, use the Set Path dialog box in the FIle menu or the command line 
+To install EDA Toolbox, extract the content of the downloaded *.zip file to a folder and add this folder to your Matlab search path. In Matlab, use the **File > Set Path** dialog box or the command line 
 
 `>> addpath('EDAfullpath')`.
 
@@ -72,14 +72,14 @@ For further information, comments, suggestions, bug report or developing collabo
 ## References
 1. Boucsein, W. (1992). Electrodermal Activity. New York: Plenum Press. 460 pages, ISBN-10: 0306442140, ISBN-13: 978-0306442148.
 
-[Matlab]: (http://en.wikipedia.org/wiki/MATLAB)
-[GNU GPL]: (http://en.wikipedia.org/wiki/GPL)
-[Electrodermal Activity]: (http://en.wikipedia.org/wiki/Skin_conductance)
-[Biopac]: (http://www.biopac.com/index.asp) 
-[BrainProducts]: (http://www.brainproducts.com/index.php)
-[eda_script.m]: (https://github.com/mateusjoffily/EDA/blob/master/eda_script.m)
-[eda_gui.m]: (https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m)
-[eda_script.m]: (https://github.com/mateusjoffily/EDA/blob/master/eda_script.m)
-[acq2mat.m]: (https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m)
-[vhdmr2mat.m]: (https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m)
-[Bucsein]: #_References
+[Matlab]:                           http://en.wikipedia.org/wiki/MATLAB
+[GNU GPL]:                      http://en.wikipedia.org/wiki/GPL
+[Electrodermal Activity]:     http://en.wikipedia.org/wiki/Skin_conductance
+[Biopac]:                          http://www.biopac.com/index.asp
+[BrainProducts]:                http://www.brainproducts.com/index.php
+[eda_script.m]:                  https://github.com/mateusjoffily/EDA/blob/master/eda_script.m
+[eda_gui.m]:                      https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m
+[eda_script.m]:                  https://github.com/mateusjoffily/EDA/blob/master/eda_script.m
+[acq2mat.m]:                    https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m
+[vhdmr2mat.m]:                 https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m
+[Getting Started]:              https://github.com/mateusjoffily/EDA/wiki/Home#getting_started

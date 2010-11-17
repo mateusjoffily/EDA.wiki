@@ -72,19 +72,19 @@ For further information, comments, suggestions, bug report or developing collabo
 ## <a name="references" />References</a>
 1. Boucsein, W. (1992). Electrodermal Activity. New York: Plenum Press. 460 pages, ISBN-10: 0306442140, ISBN-13: 978-0306442148.
 
-[Matlab]:                           http://en.wikipedia.org/wiki/MATLAB
-[GNU GPL]:                      http://en.wikipedia.org/wiki/GPL
-[Electrodermal Activity]:     http://en.wikipedia.org/wiki/Skin_conductance
-[Biopac]:                          http://www.biopac.com/index.asp
-[BrainProducts]:                http://www.brainproducts.com/index.php
-[eda_script.m]:                  https://github.com/mateusjoffily/EDA/blob/master/eda_script.m
-[eda_gui.m]:                      https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m
-[eda_script.m]:                  https://github.com/mateusjoffily/EDA/blob/master/eda_script.m
-[acq2mat.m]:                    https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m
-[vhdmr2mat.m]:                 https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m
-[Getting Started]:              https://github.com/mateusjoffily/EDA/wiki/Home#getting_started
-[Data File Conversion]        https://github.com/mateusjoffily/EDA/wiki/Home#data_file_conversion
-[Download and Installation] https://github.com/mateusjoffily/EDA/wiki/Home#download_installation
-[Compatibility and Requirements] https://github.com/mateusjoffily/EDA/wiki/Home#compatibility_requirements
-[Development History]         https://github.com/mateusjoffily/EDA/wiki/Home#development_history
-[References]                      https://github.com/mateusjoffily/EDA/wiki/Home#references
+[Matlab]:                                      http://en.wikipedia.org/wiki/MATLAB
+[GNU GPL]:                                 http://en.wikipedia.org/wiki/GPL
+[Electrodermal Activity]:                http://en.wikipedia.org/wiki/Skin_conductance
+[Biopac]:                                      http://www.biopac.com/index.asp
+[BrainProducts]:                            http://www.brainproducts.com/index.php
+[eda_script.m]:                              https://github.com/mateusjoffily/EDA/blob/master/eda_script.m
+[eda_gui.m]:                                  https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m
+[eda_script.m]:                              https://github.com/mateusjoffily/EDA/blob/master/eda_script.m
+[acq2mat.m]:                                 https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m
+[vhdmr2mat.m]:                              https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m
+[Getting Started]:                            https://github.com/mateusjoffily/EDA/wiki/Home#getting_started
+[Data File Conversion]:                    https://github.com/mateusjoffily/EDA/wiki/Home#data_file_conversion
+[Download and Installation]:             https://github.com/mateusjoffily/EDA/wiki/Home#download_installation
+[Compatibility and Requirements]:    https://github.com/mateusjoffily/EDA/wiki/Home#compatibility_requirements
+[Development History]:                    https://github.com/mateusjoffily/EDA/wiki/Home#development_history
+[References]:                                  https://github.com/mateusjoffily/EDA/wiki/Home#references

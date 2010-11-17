@@ -3,7 +3,7 @@ ________________________________________________________________________________
 
 EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics with Matlab batch scripts (e.g. [eda_script.m][]) or through its own graphical user interface ([eda_gui.m][]).
 
-Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein<sup>[1][]</sup> terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the definition of the experimental conditions (i.e. names, onsets and durations) is also provided, the program will measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
+Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the experimental conditions' definitions (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
@@ -40,9 +40,17 @@ First, input data file should be converted from the native acquisition system fi
  fs    % EDA sampling rate (Hz)
 ```
 
-Using the command line:
+* Using the command line:
 
-* EDA Toolbox offers two functions for converting file formats. One to convert files from Biopac Acknowledge format (\*.acq) ([acq2mat.m][]) and another to convert from Brain Products Vision Recorder format (\*.vhdmr) ([vhdmr2mat.m][]) to Matlab format (*.mat). In Matlab, type 
+   EDA Toolbox offers two functions for file conversion: [acq2mat.m][] and [vhdmr2mat.m][]. The first one converts files from Biopac Acknowledge format (\*.acq) to Matlab format (\*.mat). The second one converts from Brain Products Vision Recorder format (\*.vhdmr) () to Matlab format (*.mat). To use these functions, type
+
+   `>> [data fs] = acq2mat;`
+
+   or 
+
+   `>> [data fs] = vhdr2mat;`
+
+   in the Matlab command line. A dialog box for the user to select a \*.acq or \*.vhdmr input file, respectively, will be displayed. The acquired data matrix, `data`, and its acquisition sampling rate, `fs`, will be returned as outputs. The returned variables will be used as inputs for the next preprocessing step. For more information on how to use them, type
 
    `>> help acq2mat` 
 
@@ -50,23 +58,31 @@ Using the command line:
 
    `>> help vhdmr2mat` 
 
-   for more information on how to use these functions.
+* Using the GUI:
 
-Using the GUI:
-
-* From the menu in the top of the GUI window, select **File > Import from File > Data**.
+   From the menu in the top of the GUI window, select **File > Import from File > Data**.
 
 ### <a name="low_pass_filtering" />Low-pass Filtering</a>
 
-The next step in the preprocessing of the EDA signal is to low-pass filter it. EDA Toolbox proposes by default a 5th-order low-pass Butterworth filter with cutoff frequency at 1Hz. These values can be changed both from the command line or the GUI.
+The next step in the preprocessing of the EDA signal is to low-pass filter it. By default, EDA Toolbox will use a 5th-order low-pass Butterworth filter with cutoff frequency at 1Hz. These parameters can be changed both from the command line or the GUI.
 
-Using the command line:
+* Using the command line:
 
-* 
+   The function for filtering the EDA signal is [eda_filt.m][]. First, select which channel (i.e. row) from the data matrix should be filtered
 
-Using the GUI:
+  `>> nChan = 1;`
 
-* 
+   Next, call the `eda_filt` function with the default filtering parameter
+
+   `>> [eda filt] = eda_filt(data(nChan,:), fs, 'default');`
+
+   If other filter specification is desired, a `filt` structure array can be entered as input argument instead of the string 'default'. The filtered EDA signal, `eda`, and the filtering parameters used, `filt`, are returned as outputs. For more information on how to use [eda_filt.m][] and its arguments, type
+
+   `>> help eda_filt` 
+
+* Using the GUI:
+
+   From the menu in the top of the GUI window, select **Data> EDA > Low-pass Filter**.
 
 ### <a name="downsampling" />Downsampling</a> (*optional*)
  
@@ -103,8 +119,8 @@ For further information, comments, suggestions or bug report contact <mateusjoff
 [Electrodermal Activity]:                http://en.wikipedia.org/wiki/Skin_conductance
 [Biopac]:                                      http://www.biopac.com/index.asp
 [BrainProducts]:                            http://www.brainproducts.com/index.php
-[eda_script.m]:                              https://github.com/mateusjoffily/EDA/blob/master/eda_script.m
 [eda_gui.m]:                                  https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m
+[eda_filt.m]:                                  https://github.com/mateusjoffily/EDA/blob/master/eda_filt.m
 [eda_script.m]:                              https://github.com/mateusjoffily/EDA/blob/master/eda_script.m
 [acq2mat.m]:                                 https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m
 [vhdmr2mat.m]:                              https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m

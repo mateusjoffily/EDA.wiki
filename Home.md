@@ -67,6 +67,7 @@ Using the command line:
 Using the GUI:
 
 * 
+
 ### <a name="downsampling" />Downsampling</a> (*optional*)
  
 ### <a name="automatic_edr_detection" />Automatic Detection of Electrodermal Responses (EDR)</a>

@@ -8,17 +8,17 @@ Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
 * [Getting Started][] *(under construction)*
-    * Data File Conversion
-    * Low-pass Filtering
-    * Downsampling (*optional*)
-    * Automatic detection of Electrodermal Responses (EDR)
-    * Automatic measurement of Electrodermal Level (EDL) (*optional*)
-    * Visual inspection and manual removal of spurious responses 
-    * Descriptive statistics output
-* Download and Installation
-* Compatibility and Requirements
-* Development History
-* References
+    * [Data File Conversion][]
+    * [Low-pass Filtering][]
+    * [Downsampling][] (*optional*)
+    * [Automatic detection of Electrodermal Responses][] (EDR)
+    * [Automatic measurement of Electrodermal Level][] (EDL) (*optional*)
+    * [Visual inspection and manual removal of spurious responses][] 
+    * [Descriptive statistics output][]
+* [Download and Installation][]
+* [Compatibility and Requirements][]
+* [Development History][]
+* [References][]
 
 ## <a name="getting_started" />Getting Started</a>
 
@@ -28,7 +28,7 @@ EDA Toolbox functions can be called from Matlab command line or directly from th
 
 from the Matlab command line. This will open the EDA Toolbox GUI and all the functions are directly available from the interface. In certain cases, the command line option will allow for a more flexible control of the functions arguments. The preprocessing and analysis of EDA signal involve some standard procedures that are described below.
 
-### Data File Conversion
+### <a name="data_file_conversion" />Data File Conversion</a>
 First, input data file should be converted from the native acquisition system file format to Matlab. The final Matlab file (\*.mat) must contain, at least, two variables named:
 
 ```matlab
@@ -52,7 +52,7 @@ How to:
 * using the GUI:
     * From the menu in the top of the GUI window, select **File > Import from File > Data**.
 
-## Download and Installation
+## <a name="download_installation" />Download and Installation</a>
 
 The last version of EDA Toolbox can be downloaded from [[https://github.com/mateusjoffily/EDA]]. 
 
@@ -60,16 +60,16 @@ To install EDA Toolbox, extract the content of the downloaded *.zip file to a fo
 
 `>> addpath('EDAfullpath')`.
 
-## Compatibility and Requirements
+## <a name="compatibility_requirements" />Compatibility and Requirements</a>
 
 EDA Toolbox has been developed on Matlab 7.5 (R2007b) under Windows XP operating system. It requires Matlab Signal Processing toolbox to be installed.
 
-## Development History
+## <a name="development_history" />Development History</a>
 EDA Toolbox has been developed by Mateus Joffily during various stages with financial support from Federal University of Rio de Janeiro (UFRJ, Brazil), National Council of Scientific and Technological Development (CNPq, Brazil), Cognitive Neuroscience Centre (CNC, France), National Center for Scientific Research (CNRS, France) and Center for Mind/Brain Sciences (CIMeC, Italy).
 
 For further information, comments, suggestions, bug report or developing collaboration contact <mateusjoffily@gmail.com>.
 
-## References
+## <a name="references" />References</a>
 1. Boucsein, W. (1992). Electrodermal Activity. New York: Plenum Press. 460 pages, ISBN-10: 0306442140, ISBN-13: 978-0306442148.
 
 [Matlab]:                           http://en.wikipedia.org/wiki/MATLAB
@@ -83,3 +83,8 @@ For further information, comments, suggestions, bug report or developing collabo
 [acq2mat.m]:                    https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m
 [vhdmr2mat.m]:                 https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m
 [Getting Started]:              https://github.com/mateusjoffily/EDA/wiki/Home#getting_started
+[Data File Conversion]        https://github.com/mateusjoffily/EDA/wiki/Home#data_file_conversion
+[Download and Installation] https://github.com/mateusjoffily/EDA/wiki/Home#download_installation
+[Compatibility and Requirements] https://github.com/mateusjoffily/EDA/wiki/Home#compatibility_requirements
+[Development History]         https://github.com/mateusjoffily/EDA/wiki/Home#development_history
+[References]                      https://github.com/mateusjoffily/EDA/wiki/Home#references

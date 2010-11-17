@@ -3,7 +3,7 @@ ________________________________________________________________________________
 
 EDA is a [[Matlab|http://en.wikipedia.org/wiki/MATLAB]] toolbox distributed under the free [[GNU GPL|http://en.wikipedia.org/wiki/GPL]] license for [[Electrodermal Activity|http://en.wikipedia.org/wiki/Skin_conductance]] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([[Biopac|http://www.biopac.com/index.asp]] and [[BrainProducts|http://www.brainproducts.com/index.php]]), preprocess, analyze and generated outputs of descriptive statistics with Matlab batch scripts (e.g. [[eda_script.m|https://github.com/mateusjoffily/EDA/blob/master/eda_script.m]]) or its own graphical user interface ([[eda_gui|https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m]]).
 
-Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein [^1] (1992, p.136) terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the definition of the experimental conditions (i.e. names, onsets and durations) is also provided, the program will measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
+Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein[^1] (1992, p.136) terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the definition of the experimental conditions (i.e. names, onsets and durations) is also provided, the program will measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
@@ -48,13 +48,15 @@ How to:
       for more information on how to use these functions.
 
 * using the GUI:
-    * From the menu in the top of the GUI window, select File > Import from File > Data.
+    * From the menu in the top of the GUI window, select *File > Import from File > Data*.
 
 ## Download and Installation
 
 The last version of EDA Toolbox can be downloaded from [[https://github.com/mateusjoffily/EDA]]. 
 
-To install EDA Toolbox, extract the content of the downloaded *.zip file to a folder and add this folder to your Matlab search path. In Matlab, use the Set Path dialog box in the FIle menu or the command line `>> addpath('EDAfullpath')`.
+To install EDA Toolbox, extract the content of the downloaded *.zip file to a folder and add this folder to your Matlab search path. In Matlab, use the Set Path dialog box in the FIle menu or the command line 
+
+`>> addpath('EDAfullpath')`.
 
 ## Compatibility and Requirements
 
@@ -66,4 +68,5 @@ EDA Toolbox has been developed by Mateus Joffily during various stages with fina
 For further information, comments, suggestions, bug report or developing collaboration contact mateusjoffily@gmail.com.
 
 ## References
+
 [^1]: Boucsein, W. (1992). Electrodermal Activity. New York: Plenum Press. 460 pages, ISBN-10: 0306442140, ISBN-13: 978-0306442148.

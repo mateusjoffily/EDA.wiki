@@ -20,7 +20,7 @@ The following sections consist of the most up-to-date documentation about EDA To
 * [Development History][]
 * [References][]
 
-**Note**: This document is published as a [wiki][] so that it can be edited by everyone. Please feel free to edit it for any improvements you feel are needed. I can always revert changes if I think it's necessary.
+**Note**: This document is published as a [wiki][] so that it can be edited by everyone. Please feel free to edit it for any improvements you feel are needed. Changes can always be reverted, if necessary.
 
 ## <a name="getting_started" />Getting Started</a>
 

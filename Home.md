@@ -28,7 +28,9 @@ EDA Toolbox functions can be called from Matlab command line or directly from th
 
 `>> eda_gui` 
 
-from the Matlab command line. This will open the EDA Toolbox GUI and all the functions are directly available from the interface. In certain cases, the command line option will allow a more flexible control over the functions arguments. The preprocessing and analysis of EDA signal involve some standard procedures that are described below.
+from the Matlab command line. This will open the EDA Toolbox GUI and all the functions are directly available from the interface. In certain cases, the command line option will allow for a more flexible control over the functions arguments. 
+
+The preprocessing and analysis of EDA signal involve some standard procedures that are described below:
 
 ### <a name="data_file_conversion" />Data File Conversion</a>
 First, input data file should be converted from the native acquisition system file format to Matlab. The final Matlab file (\*.mat) must contain, at least, two variables named:
@@ -40,7 +42,7 @@ First, input data file should be converted from the native acquisition system fi
 
 Using the command line:
 
-* EDA Toolbox offers two functions for this purpose. One to convert files from Biopac Acknowledge format (\*.acq) ([acq2mat.m][]) and another to convert from Brain Products Vision Recorder format (\*.vhdmr) ([vhdmr2mat.m][]) to Matlab format (*.mat). In Matlab, type 
+* EDA Toolbox offers two functions for converting file formats. One to convert files from Biopac Acknowledge format (\*.acq) ([acq2mat.m][]) and another to convert from Brain Products Vision Recorder format (\*.vhdmr) ([vhdmr2mat.m][]) to Matlab format (*.mat). In Matlab, type 
 
    `>> help acq2mat` 
 
@@ -56,6 +58,15 @@ Using the GUI:
 
 ### <a name="low_pass_filtering" />Low-pass Filtering</a>
 
+The next step in the preprocessing of the EDA signal is to low-pass filter it. EDA Toolbox proposes by default a 5th-order low-pass Butterworth filter with cutoff frequency at 1Hz. These values can be changed both from the command line or the GUI.
+
+Using the command line:
+
+* 
+
+Using the GUI:
+
+* 
 ### <a name="downsampling" />Downsampling</a> (*optional*)
  
 ### <a name="automatic_edr_detection" />Automatic Detection of Electrodermal Responses (EDR)</a>

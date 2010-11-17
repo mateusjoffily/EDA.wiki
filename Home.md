@@ -1,9 +1,9 @@
 #EDA Toolbox
 ______________________________________________________________________________________________________________________________
 
-EDA is a [[Matlab|http://en.wikipedia.org/wiki/MATLAB]] toolbox distributed under the free [[GNU GPL|http://en.wikipedia.org/wiki/GPL]] license for [[Electrodermal Activity|http://en.wikipedia.org/wiki/Skin_conductance]] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([[Biopac|http://www.biopac.com/index.asp]] and [[BrainProducts|http://www.brainproducts.com/index.php]]), preprocess, analyze and generated outputs of descriptive statistics with Matlab batch scripts (e.g. [[eda_script.m|https://github.com/mateusjoffily/EDA/blob/master/eda_script.m]]) or its own graphical user interface ([[eda_gui|https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m]]).
+EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics with Matlab batch scripts (e.g. [eda_script.m][]) or its own graphical user interface ([eda_gui.m][]).
 
-Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein[^1] (1992, p.136) terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the definition of the experimental conditions (i.e. names, onsets and durations) is also provided, the program will measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
+Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein (1992, p.136) terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the definition of the experimental conditions (i.e. names, onsets and durations) is also provided, the program will measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
@@ -22,7 +22,7 @@ The following sections consist of the most up-to-date documentation about EDA To
 
 ## Getting started
 
-EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard EDA data analysis is available in [[eda_script.m|https://github.com/mateusjoffily/EDA/blob/master/eda_script.m]]. If you chose to use the GUI, run 
+EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard EDA data analysis is available in [eda_script.m][]. If you chose to use the GUI, run 
 
 `>> eda_gui` 
 
@@ -31,13 +31,15 @@ from the Matlab command line. This will open the EDA Toolbox GUI and all the fun
 ### Data File Conversion
 First, input data file should be converted from the native acquisition system file format to Matlab. The final Matlab file (\*.mat) must contain, at least, two variables named:
 
-**data** - m-by-n matrix of EDA data (m channels by n samples)<br>
-**fs**     - EDA sampling rate (Hz)
+```matlab
+ data  % m-by-n matrix of EDA data (m channels by n samples)
+ fs    % EDA sampling rate (Hz)
+```
 
 How to:
 
 * using the command line:
-    * EDA Toolbox offers two functions for this purpose. One to convert files from Biopac Acknowledge format (\*.acq) ([[acq2mat.m|https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m]]) and another to convert from Brain Products Vision Recorder format (\*.vhdmr) ([[vhdmr2mat.m|https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m]]) to Matlab format (*.mat). In Matlab, type 
+    * EDA Toolbox offers two functions for this purpose. One to convert files from Biopac Acknowledge format (\*.acq) ([acq2mat.m][]) and another to convert from Brain Products Vision Recorder format (\*.vhdmr) ([vhdmr2mat.m][]) to Matlab format (*.mat). In Matlab, type 
 
       `>> help acq2mat` 
 
@@ -48,7 +50,7 @@ How to:
       for more information on how to use these functions.
 
 * using the GUI:
-    * From the menu in the top of the GUI window, select *File > Import from File > Data*.
+    * From the menu in the top of the GUI window, select **File > Import from File > Data**.
 
 ## Download and Installation
 
@@ -65,8 +67,18 @@ EDA Toolbox has been developed on Matlab 7.5 (R2007b) under Windows XP operating
 ## Development History
 EDA Toolbox has been developed by Mateus Joffily during various stages with financial support from Federal University of Rio de Janeiro (UFRJ, Brazil), National Council of Scientific and Technological Development (CNPq, Brazil), Cognitive Neuroscience Centre (CNC, France), National Center for Scientific Research (CNRS, France) and Center for Mind/Brain Sciences (CIMeC, Italy).
 
-For further information, comments, suggestions, bug report or developing collaboration contact mateusjoffily@gmail.com.
+For further information, comments, suggestions, bug report or developing collaboration contact <mateusjoffily@gmail.com>.
 
 ## References
+1. Boucsein, W. (1992). Electrodermal Activity. New York: Plenum Press. 460 pages, ISBN-10: 0306442140, ISBN-13: 978-0306442148.
 
-[^1]: Boucsein, W. (1992). Electrodermal Activity. New York: Plenum Press. 460 pages, ISBN-10: 0306442140, ISBN-13: 978-0306442148.
+[Matlab]: (http://en.wikipedia.org/wiki/MATLAB)
+[GNU GPL]: (http://en.wikipedia.org/wiki/GPL)
+[Electrodermal Activity]: (http://en.wikipedia.org/wiki/Skin_conductance)
+[Biopac]: (http://www.biopac.com/index.asp) 
+[BrainProducts]: (http://www.brainproducts.com/index.php)
+[eda_script.m]: (https://github.com/mateusjoffily/EDA/blob/master/eda_script.m)
+[eda_gui.m]: (https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m)
+[eda_script.m]: (https://github.com/mateusjoffily/EDA/blob/master/eda_script.m)
+[acq2mat.m]: (https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m)
+[vhdmr2mat.m]: (https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m)

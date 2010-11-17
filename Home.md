@@ -40,13 +40,13 @@ Using the command line:
 
 * EDA Toolbox offers two functions for this purpose. One to convert files from Biopac Acknowledge format (\*.acq) ([acq2mat.m][]) and another to convert from Brain Products Vision Recorder format (\*.vhdmr) ([vhdmr2mat.m][]) to Matlab format (*.mat). In Matlab, type 
 
-      `>> help acq2mat` 
+   `>> help acq2mat` 
 
-      or 
+   or 
 
-      `>> help vhdmr2mat` 
+   `>> help vhdmr2mat` 
 
-      for more information on how to use these functions.
+   for more information on how to use these functions.
 
 Using the GUI:
 

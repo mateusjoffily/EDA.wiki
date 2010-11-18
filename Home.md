@@ -1,9 +1,9 @@
 #EDA Toolbox
 ______________________________________________________________________________________________________________________________
 
-EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics with Matlab batch scripts (e.g. [eda_script.m][]) or through its own graphical user interface ([eda_gui.m][]).
+EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems' proprietary file formats ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics using Matlab batch scripts (e.g. [eda_script.m][]) or through its own graphical user interface ([eda_gui.m][]).
 
-Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> terminology. The program measures several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the experimental conditions' definitions (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
+Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> terminology. The program measures several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the experimental conditions' definition (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
@@ -24,7 +24,7 @@ The following sections consist of the most up-to-date documentation about EDA To
 
 ## <a name="getting_started" />Getting Started</a>
 
-EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard analysis is available in [eda_script.m][]. If you chose to use the GUI, you should run 
+EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard analysis is available in [eda_script.m][]. If you choose to use the GUI, you need to run 
 
 `>> eda_gui` 
 
@@ -33,6 +33,7 @@ from the Matlab command line. This will open the EDA Toolbox GUI and all the fun
 The preprocessing and analysis of EDA signal involve some standard procedures that are described below:
 
 ### <a name="data_file_conversion" />Data File Conversion</a>
+
 First, input data file should be converted from the native acquisition system file format to Matlab. The final Matlab file (\*.mat) must contain, at least, two variables named:
 
 ```matlab
@@ -61,7 +62,7 @@ If you already have your EDA signal stored in a matrix named `data` and its samp
 
 * Using the GUI:
 
-   From the menu in the top of the GUI window, select **File > Import from File > Data**.
+   From the menu in the top of the GUI window, select **File > Import from File > Data**. In this case, \*.acq, \*.vhdmr or \*.mat input files can be selected. If a \*.mat file is chosen, it must contain a data matrix named `data` and a sampling rate scalar named `fs`.
 
 ### <a name="low_pass_filtering" />Low-pass Filtering</a>
 
@@ -77,7 +78,7 @@ The next step in the preprocessing of the EDA signal is to low-pass filter it. B
 
    `>> [eda filt] = eda_filt(data(nChan,:), fs, 'default');`
 
-   If other filter specification is desired, a `filt` structure array can be entered as input argument instead of the string 'default'. The filtered EDA signal, `eda`, and the filtering parameters used, `filt`, are returned as outputs. For more information on how to use [eda_filt.m][] and its arguments, type
+   If other filter configuration is desired, a `filt` structure array can be entered as input argument instead of the string 'default'. The filtered EDA signal, `eda`, and the filter parameters used, `filt`, are returned as outputs. For more information about [eda_filt.m][] and its arguments, type
 
    `>> help eda_filt` 
 
@@ -87,15 +88,15 @@ The next step in the preprocessing of the EDA signal is to low-pass filter it. B
 
 ### <a name="downsampling" />Downsampling</a> (*optional*)
 
-Sometimes, the EDA signal might have been acquired with very high sampling rate (e.g. > 1000Hz). In these cases, the user may desire to downsample the original signal in order to reduce disk space usage and improve processing time. Usually, downsampling must be performed only after low-pass filtering the signal, and care must be taken for maintaining the Shannon-Nyquist sampling theorem criterion.
+Sometimes, the EDA signal might have been acquired with very high sampling rate (e.g. > 1000Hz). In these cases, the user may desire to downsample the original signal in order to save disk space and improve processing time. Usually, downsampling must be performed only after low-pass filtering the signal, and care must be taken for maintaining the [Shannon-Nyquist sampling theorem criterion][] (i.e. the sampling rate must be greater than twice the bandwith of the signal).
 
 * Using the command line:
 
-   The function for downsampling the EDA signal is [eda_downsample.m][]. The new sampling rate requested, which must be lower than the original, is entered as the third input argument to the function (e.g. 100 Hz < fs, but any other value could be used)
+   The function for downsampling the EDA signal is [eda_downsample.m][]. The new sampling rate requested, which must be lowyer than the original, is entered as the third input argument to the function (e.g. 100 Hz < fs, but any other value could be used)
 
    `>> [eda fs] = eda_downsample(eda, fs, 100);`
 
-   The new downsampled EDA signal, `eda`, and the new sampling rate, `fs`, are returned as outputs. In this example, the returned values will overwrite the original values of `eda` and `fs`. We decided for this procedure to keep using the same variable names as inputs for the next processing steps and to avoid increasing the size of memory used. If the ratio between the original sampling rate (fs) and the requested sampling rate (e.g. 100 Hz) was not an integer, the new sampling rate will be slightly different from the requested one. For more information on how to use [eda_downsample.m][], type
+   The new downsampled EDA signal, `eda`, and the new sampling rate, `fs`, are returned as outputs. In this example, the returned values will overwrite the initial `eda` and `fs` values. We decided for this procedure to keep using the same variable names in every processing step and to avoid vreating new variables. If the ratio between the original sampling rate (fs) and the requested sampling rate (e.g. 100 Hz) isnot an integer, the new sampling rate will be slightly different from the requested one. For more information on how to use [eda_downsample.m][], type
 
    `>> help eda_downsample` 
 
@@ -104,7 +105,37 @@ Sometimes, the EDA signal might have been acquired with very high sampling rate 
    From the menu in the top of the GUI window, select **Data> EDA > Downsample**.
  
 ### <a name="automatic_edr_detection" />Automatic Detection of Electrodermal Responses (EDR)</a>
- 
+
+The next step is to automatically detect the Electrodermal Responses (EDR) in the EDA signal. First, the program calculate the approximate first time-derivative of the filtered EDA signal, using a difference function. The onset (valley) and peak of the EDRs are automatically detected when the first derivative changes sign. Onsets are identified by a negative to positive zero crossing, while peaks are identified by a positive to negative zero crossing. The EDR amplitude is calculated as the difference between the EDA signal amplitude at peak and onset times. The rise time is the interval between the onset and the peak time of the EDR. The slope is the rate of change of EDR amplitude, and it is calculated as the ratio between the EDR amplitude and its rise time. 
+
+* Using the command line:
+
+   The function for automatic detection of EDRs is [eda_edr.m][].
+
+   `>> edr = eda_edr(eda, fs);`
+
+   A structure array with threshold values for EDR detection can be passed as a third input argument to the function. By default, the following values are used as threshold
+
+```matlab
+   thresh_def.amp.min    = 0.02;  % EDR amplitude minimum value
+   thresh_def.amp.max   = Inf;   % EDR amplitude maximum value
+   thresh_def.slope.min    = 0.0;   % EDR slope minimum value
+   thresh_def.slope.max  = Inf;   % EDR slope maximum value
+   thresh_def.risetime.min  = 0;     % EDR risetime minimum value
+   thresh_def.risetime.max = Inf;   % EDR risetime maximum value
+   thresh_def.overlap          = false; % Detect EDRs overlapping
+```
+
+   Only EDRs with parameters within these threshold levels are detected by the program. Overlapping EDRs means that, if an accelerating deflection is found between a valley-peak pair, it will be assumed to be two overlapping EDRs and they will be treated separately by the program. Otherwise, the program will treat it as a single EDR. The `edr` output structure array contains the following information: EDR peaks index in the ´eda´ vector (iPeaks), EDR valleys index in ´eda´ vector (iValleys), EDR detection threshold used (thresh) and EDR type (type), which can be one of the following:
+      1.  single response (ideal), it is never detected
+      2. response overlaps preceding response during recovery time
+      3. response overlaps preceding response during rise time
+      4. response manually detected by the user (see section [Visual Inspection and Manual Removal of Spurious Responses][])
+
+* Using the GUI:
+
+   From the menu in the top of the GUI window, select **Data> EDR > Automatic Detection**.
+
 ### <a name="automatic_edl_measurement" />Automatic Measurement of Electrodermal Level (EDL)</a> (*optional*)
 
 ### <a name="visual_inspection" />Visual Inspection and Manual Removal of Spurious Responses</a>
@@ -137,6 +168,9 @@ For further information, comments, suggestions or bug report contact <mateusjoff
 [Biopac]:                                      http://www.biopac.com/index.asp
 [BrainProducts]:                            http://www.brainproducts.com/index.php
 [eda_downsample.m]:                    https://github.com/mateusjoffily/EDA/blob/master/eda_downsample.m
+[eda_conditions.m]:                        https://github.com/mateusjoffily/EDA/blob/master/eda_conditions.m
+[eda_edl.m]:                                 https://github.com/mateusjoffily/EDA/blob/master/eda_edl.m
+[eda_edr.m]:                                 https://github.com/mateusjoffily/EDA/blob/master/eda_edr.m
 [eda_gui.m]:                                  https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m
 [eda_filt.m]:                                  https://github.com/mateusjoffily/EDA/blob/master/eda_filt.m
 [eda_script.m]:                              https://github.com/mateusjoffily/EDA/blob/master/eda_script.m
@@ -155,5 +189,6 @@ For further information, comments, suggestions or bug report contact <mateusjoff
 [Development History]:                    https://github.com/mateusjoffily/EDA/wiki/Home#development_history
 [References]:                                  https://github.com/mateusjoffily/EDA/wiki/Home#references
 [wiki]:                                             http://en.wikipedia.org/wiki/Wiki
+[Shannon-Nyquist sampling theorem criterion]: http://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem
 
 [1]:                                                https://github.com/mateusjoffily/EDA/wiki/Home#ref_bucsein1992

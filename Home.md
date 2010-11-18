@@ -33,14 +33,14 @@ The preprocessing and analysis of EDA signal involve some standard procedures th
 
 ### <a name="data_file_conversion" />Data File Conversion</a>
 
-First, input data file should be converted from the native acquisition system file format to Matlab. The final Matlab file (\*.mat) must contain, at least, two variables named:
+EDA data must be available in the Matlab workspace or in a Matlab \*.mat file
 
 ```matlab
  data  % m-by-n matrix of EDA data (m channels by n samples)
  fs    % EDA sampling rate (Hz)
 ```
 
-If you already have your EDA signal stored in a matrix named `data` and its sampling rate in a variable named `fs`, you can skip this step.
+If you already have your EDA data stored in a matrix named `data` and the sampling rate in a variable named `fs`, you skip to the next section [Low-pass Filtering][].
 
 * Using the command line:
 
@@ -188,6 +188,25 @@ Conditions file can be imported to the GUI, using the menu **File > Import from 
    `>> help eda_gui` 
    
 ### <a name="descriptive_statistics" />Descriptive Statistics</a>
+
+After EDR detection and removal of spurious responses, tables of results can be generated in text format. Two types of tables are possible: one that includes only a list of the detected EDRs and its parameters (valley time, tpeak time, amplitude, rise time, slope and EDR type); and another that the requires the conditions file and generates results grouped by events. In the second case, information regarding 'condition name', 'EDRs onset', 'duration of the event', 'latency window for the event', 'index of the detected EDRs', 'number of detected EDR', 'minimum EDR aplitude', 'maximum EDR amplitude', 'mean EDR amplitude' and 'EDL' are listed for each event defined in the conditions file.
+
+* Using the command line:
+
+   The function for generating tables of results in text format is [eda_save_text.m][]. To generate a table listing only the EDRs detected and their parameters
+
+   `>> eda_save_text('results_edr.txt', eda, fs, edr);` 
+
+   To generate a table of results related to events defined in the conditions file, we first need to load the conditions with the [eda_conditions.m][] function x
+   `>> conds = eda_conditions(eda, fs, 'conditions_file.mat', edr);`
+
+   and then call the function [eda_save_text.m][] passing the `conds` as input argument
+
+   `>> eda_save_text('results_edr.txt', eda, fs, edr, conds);` 
+
+* Using the GUI:
+
+   From the menu in the top of the GUI window, select **File> Export to FIle... > Results...**.
 
 ## <a name="download_installation" />Download and Installation</a>
 

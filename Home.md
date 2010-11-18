@@ -12,7 +12,6 @@ The following sections consist of the most up-to-date documentation about EDA To
     * [Low-pass Filtering][]
     * [Downsampling][] (*optional*)
     * [Automatic Detection of Electrodermal Responses (EDR)][]
-    * [Automatic Measurement of Electrodermal Level (EDL)][] (*optional*)
     * [Visual Inspection and Manual Removal of Spurious Responses][] 
     * [Descriptive Statistics][]
 * [Download and Installation][]
@@ -40,7 +39,8 @@ First, input data file should be converted from the native acquisition system fi
  data  % m-by-n matrix of EDA data (m channels by n samples)
  fs    % EDA sampling rate (Hz)
 ```
-If you already have your EDA signal stored in a matrix named `data` and its sampling rate in a variable named `fs`, you can skip this section.
+
+If you already have your EDA signal stored in a matrix named `data` and its sampling rate in a variable named `fs`, you can skip this step.
 
 * Using the command line:
 
@@ -110,36 +110,81 @@ The next step is to automatically detect the Electrodermal Responses (EDR) in th
 
 * Using the command line:
 
-   The function for automatic detection of EDRs is [eda_edr.m][].
+   The function for automatic detection of EDRs is [eda_edr.m][]. In Matlab command line, type
 
    `>> edr = eda_edr(eda, fs);`
 
    A structure array with threshold values for EDR detection can be passed as a third input argument to the function. By default, the following values are used as threshold
 
 ```matlab
-   thresh_def.amp.min    = 0.02;  % EDR amplitude minimum value
-   thresh_def.amp.max   = Inf;   % EDR amplitude maximum value
+   thresh_def.amp.min      = 0.02;  % EDR amplitude minimum value
+   thresh_def.amp.max      = Inf;   % EDR amplitude maximum value
    thresh_def.slope.min    = 0.0;   % EDR slope minimum value
-   thresh_def.slope.max  = Inf;   % EDR slope maximum value
-   thresh_def.risetime.min  = 0;     % EDR risetime minimum value
+   thresh_def.slope.max    = Inf;   % EDR slope maximum value
+   thresh_def.risetime.min = 0;     % EDR risetime minimum value
    thresh_def.risetime.max = Inf;   % EDR risetime maximum value
-   thresh_def.overlap          = false; % Detect EDRs overlapping
+   thresh_def.overlap      = false; % Detect EDRs overlapping
 ```
 
-   Only EDRs with parameters within these threshold levels are detected by the program. Overlapping EDRs means that, if an accelerating deflection is found between a valley-peak pair, it will be assumed to be two overlapping EDRs and they will be treated separately by the program. Otherwise, the program will treat it as a single EDR. The `edr` output structure array contains the following information: EDR peaks index in the ´eda´ vector (iPeaks), EDR valleys index in ´eda´ vector (iValleys), EDR detection threshold used (thresh) and EDR type (type), which can be one of the following:
-      1.  single response (ideal), it is never detected
+Only EDRs within these threshold levels are detected by the program. Overlapping EDRs means that, if an accelerating deflection is found between a valley-peak pair, it will be assumed to be two overlapping EDRs and they will be treated separately by the program. Otherwise, the program will treat it as a single EDR. The `edr` output structure array contains the following information: EDR peaks index in the ´eda´ vector (iPeaks), EDR valleys index in ´eda´ vector (iValleys), EDR detection threshold used (thresh) and EDR type (type), which can be one of the following:
+
+      1. single response (never detected)
       2. response overlaps preceding response during recovery time
       3. response overlaps preceding response during rise time
       4. response manually detected by the user (see section [Visual Inspection and Manual Removal of Spurious Responses][])
+
+     For more information on how to use [eda_edr.m][], type
+
+   `>> help eda_edr` 
 
 * Using the GUI:
 
    From the menu in the top of the GUI window, select **Data> EDR > Automatic Detection**.
 
-### <a name="automatic_edl_measurement" />Automatic Measurement of Electrodermal Level (EDL)</a> (*optional*)
-
 ### <a name="visual_inspection" />Visual Inspection and Manual Removal of Spurious Responses</a>
- 
+
+Next, it is necessary to visually inspect the EDA signal and the detected EDRs to control for the quality of the acquired signal (actually, this should have already been done previously during the conversion step) and if any spurious EDR has been detected. For this purpose, we use the EDA graphical user interface (GUI). It allows the user to visualize the filtered EDA signal with all EDR plotted on top of it. The detected EDRs can be manually edited by the user. Each EDR is defined by a pair of valley (blue dot) and peak (red dot) in the plot. The EDR amplitude is measured as peak-valley. Left-click with he mouse over the EDA plot to add/remove EDRs. Right-click over detected EDRs for a summary of EDR parameters.
+
+If a Matlab file (\*.mat) with the experimental conditions' definition (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions. The conditions *.mat file must include the following cell arrays (each 1-by-n): `names`, `onsets` and `durations`
+
+```matlab
+names=cell(1,5);       % contains the name of each conditions
+onsets=cell(1,5);      % contains the onsets of every event for each conditions
+durations=cell(1,5);   % contains the duration of every event for each conditions. 
+                       % The duration vectors can contain a single entry if the 
+                       % durations are identical for all events.
+
+ % required details of the second condition 
+ % (the same should be repeated for the every conditions)
+ names{2}='cond2';      
+ onsets{2}=[10 40 70 100 130];
+ durations{2}=[0 0 0 0 0];
+```
+
+Conditions file contents and measured Electrodermal Level (EDL) can also be loaded and visualized from the GUI, using the menu **File > Import from File > Conditions**. Conditions (shaded area) displayed in the GUI may correspond to EDR onset latency criterion used to detect event-related EDR or to the duration of the event itself grouped by conditions. Use **Data > Conditions > Shade > ...** menu to switch between these two display modes.
+
+* Using the command line:
+
+    *Not available*
+
+* Using the GUI:
+
+   The EDA GUI function is [eda_gui.m][]. In Matlab command line, type
+
+   `>> eda_gui(eda, fs);`
+
+   If `eda` and `fs` variables are already in the Matlab workspace. Otherwise, type simply
+
+   `>> eda_gui;`
+
+    The variables `eda` and `fs` variables can be imported from a file, using the menu in the top of the GUI window, select **File > Import from File > Data**
+
+    After inspection and removal of spurious responses, save the modified data to a file, using the menu **File > Export to File > Data**, or export the variables to Matlab workspace, using the menu **File > Export to MATLAB workspace> ...**
+
+    For more information on how to use [eda_gui.m][], type
+
+   `>> help eda_gui` 
+   
 ### <a name="descriptive_statistics" />Descriptive Statistics</a>
 
 ## <a name="download_installation" />Download and Installation</a>
@@ -181,7 +226,6 @@ For further information, comments, suggestions or bug report contact <mateusjoff
 [Low-pass Filtering]:                                                                   https://github.com/mateusjoffily/EDA/wiki/Home#low_pass_filtering
 [Downsampling]:                                                                        https://github.com/mateusjoffily/EDA/wiki/Home#downsampling
 [Automatic Detection of Electrodermal Responses (EDR)]:             https://github.com/mateusjoffily/EDA/wiki/Home#automatic_edr_detection
-[Automatic Measurement of Electrodermal Level (EDL)]:               https://github.com/mateusjoffily/EDA/wiki/Home#automatic_edl_measurement
 [Visual Inspection and Manual Removal of Spurious Responses]:     https://github.com/mateusjoffily/EDA/wiki/Home#visual_inspection
 [Descriptive Statistics]:                                                    https://github.com/mateusjoffily/EDA/wiki/Home#descriptive_statistics
 [Download and Installation]:             https://github.com/mateusjoffily/EDA/wiki/Home#download_installation

@@ -244,6 +244,7 @@ For further information, comments, suggestions or bug report contact <mateusjoff
 [eda_edr.m]:                                 https://github.com/mateusjoffily/EDA/blob/master/eda_edr.m
 [eda_gui.m]:                                  https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m
 [eda_filt.m]:                                  https://github.com/mateusjoffily/EDA/blob/master/eda_filt.m
+[eda_save_text.m]:                        https://github.com/mateusjoffily/EDA/blob/master/eda_save_text.m
 [eda_script.m]:                              https://github.com/mateusjoffily/EDA/blob/master/eda_script.m
 [acq2mat.m]:                                 https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m
 [vhdmr2mat.m]:                              https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m

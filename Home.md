@@ -91,11 +91,11 @@ Sometimes, the EDA signal might have been acquired with very high sampling rate 
 
 * Using the command line:
 
-   The function for downsampling the EDA signal is [eda_downsample.m][]. The new sampling rate requested, which must be lower than the original, is entered as the third input argument to the function (e.g. 100 Hz < fs)
+   The function for downsampling the EDA signal is [eda_downsample.m][]. The new sampling rate requested, which must be lower than the original, is entered as the third input argument to the function (e.g. 100 Hz < fs, but any other value could be used)
 
    `>> [eda fs] = eda_downsample(eda, fs, 100);`
 
-   The new downsampled sampled EDA signal, `eda`, and the new sampling rate, `fs`, are returned as outputs. In this example, the returned values will overwrite the original values of `eda` and `fs`. We decide for this to keep using the same variable names as input in the next processing steps and to avoid increasing the size of memory used. If the ratio between the original sampling rate (fs) and the requested sampling rate (e.g. 100 Hz) is not an integer, the new sampling rate returned by [eda_downsample.m][] will be slightly different from the requested one. For more information on how to use [eda_downsample.m][], type
+   The new downsampled EDA signal, `eda`, and the new sampling rate, `fs`, are returned as outputs. In this example, the returned values will overwrite the original values of `eda` and `fs`. We decided for this procedure to keep using the same variable names as inputs for the next processing steps and to avoid increasing the size of memory used. If the ratio between the original sampling rate (fs) and the requested sampling rate (e.g. 100 Hz) was not an integer, the new sampling rate will be slightly different from the requested one. For more information on how to use [eda_downsample.m][], type
 
    `>> help eda_downsample` 
 

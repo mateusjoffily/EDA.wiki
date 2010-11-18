@@ -1,9 +1,9 @@
 #EDA Toolbox
 ______________________________________________________________________________________________________________________________
 
-EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems' proprietary file formats ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics using Matlab batch scripts (e.g. [eda_script.m][]) or through its own graphical user interface ([eda_gui.m][]).
+EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics using Matlab batch scripts (e.g. [eda_script.m][]) or through its own graphical user interface ([eda_gui.m][]).
 
-Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> terminology. The program measures several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the experimental conditions' definition (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
+Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> terminology. The program measures several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the experimental conditions (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency, magnitude and the Electrodermal Level (EDL) for each event, grouping them according to the conditions.
 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
@@ -19,7 +19,7 @@ The following sections consist of the most up-to-date documentation about EDA To
 * [Development History][]
 * [References][]
 
-**Note**: This document is published as a [wiki][] so that it can be edited by everyone. Please feel free to edit it for any improvements you feel are needed. Changes can always be reverted, if necessary.
+**Note**: This document is published as a [wiki][] so that it can be edited by everyone. Please feel free to edit it for any improvements you feel are needed. I can always revert the changes, if I think it is necessary.
 
 ## <a name="getting_started" />Getting Started</a>
 
@@ -143,9 +143,11 @@ For more information on how to use [eda_edr.m][], type
 
 ### <a name="visual_inspection" />Visual Inspection and Manual Removal of Spurious Responses</a>
 
-Next, it is necessary to visually inspect the EDA signal and the detected EDRs to control for the quality of the acquired signal (actually, this should have already been done previously during the conversion step) and if any spurious EDR has been detected. For this purpose, we use the EDA graphical user interface (GUI). It allows the user to visualize the filtered EDA signal with all EDR plotted on top of it. The detected EDRs can be manually edited by the user. Each EDR is defined by a pair of valley (blue dot) and peak (red dot) in the plot. The EDR amplitude is measured as peak-valley. Left-click with he mouse over the EDA plot to add/remove EDRs. Right-click over detected EDRs for a summary of EDR parameters.
+Next, it is necessary to display the filtered EDA signal to monitor the quality of the recorded signal (actually, this should have been done just after the [Data File Conversion][]) and inspect the detected EDRs in order to remove any spurious response that might has been detected. For this purpose, the EDA graphical user interface (GUI) should be used. It offers a friendly interface for visualization of the EDA signal, detected EDRs, Electrodermal Level (EDL) and experimental conditions.
 
-If a Matlab file (\*.mat) with the experimental conditions' definition (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions. The conditions *.mat file must include the following cell arrays (each 1-by-n): `names`, `onsets` and `durations`
+Each EDR is identified in the plot by a pair of valley (blue dot) and peak (red dot) in the plot. Clicking with the mouse over the plot allows for different operations to be performed. A left-click with he mouse over the EDA plot allows the manual addition or removal of an EDR. A right-click over a detected EDR will display a dialog box with a summary of the EDR parameters.
+
+If a Matlab file (\*.mat) with the experimental conditions (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and magnitude and the EDL for each event. The conditions file must include the three cell arrays (each 1-by-n) named `names`, `onsets` and `durations`
 
 ```matlab
    names=cell(1,5);       % contains the name of each conditions
@@ -161,7 +163,7 @@ If a Matlab file (\*.mat) with the experimental conditions' definition (i.e. nam
     durations{2}=[0 0 0 0 0];
 ```
 
-Conditions file contents and measured Electrodermal Level (EDL) can also be loaded and visualized from the GUI, using the menu **File > Import from File > Conditions**. Conditions (shaded area) displayed in the GUI may correspond to EDR onset latency criterion used to detect event-related EDR or to the duration of the event itself grouped by conditions. Use **Data > Conditions > Shade > ...** menu to switch between these two display modes.
+Conditions file can be imported to the GUI, using the menu **File > Import from File > Conditions**. Conditions are displayed as shaded areas behind the EDA signal. The shaded area related to each event of a condition may correspond to the EDR onset latency window or  to the full duration of the event itself. To switch between these two display modes, use the menu **Data > Conditions > Shade > ...**. Right-clicking with the mouse on top of the conditions' shaded area will open a context menu that allows switch between conditions.
 
 * Using the command line:
 
@@ -177,9 +179,9 @@ Conditions file contents and measured Electrodermal Level (EDL) can also be load
 
    `>> eda_gui;`
 
-    The variables `eda` and `fs` variables can be imported from a file, using the menu in the top of the GUI window, select **File > Import from File > Data**
+    The variables `eda` and `fs` can be imported from a file using the menu **File > Import from File > Data**
 
-    After inspection and removal of spurious responses, save the modified data to a file, using the menu **File > Export to File > Data**, or export the variables to Matlab workspace, using the menu **File > Export to MATLAB workspace> ...**
+    After removing any spurious response, the user needs to save the changed data to a file, **File > Export to File > Data**, or to export the updated variables (`eda`, `filt`, `edr`, `conds`) to the Matlab workspace, **File > Export to MATLAB workspace> ...**
 
     For more information on how to use [eda_gui.m][], type
 

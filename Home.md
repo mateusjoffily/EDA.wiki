@@ -128,14 +128,14 @@ The next step is to automatically detect the Electrodermal Responses (EDR) in th
 
 Only EDRs within these threshold levels are detected by the program. Overlapping EDRs means that, if an accelerating deflection is found between a valley-peak pair, it will be assumed to be two overlapping EDRs and they will be treated separately by the program. Otherwise, the program will treat it as a single EDR. The `edr` output structure array contains the following information: EDR peaks index in the ´eda´ vector (iPeaks), EDR valleys index in ´eda´ vector (iValleys), EDR detection threshold used (thresh) and EDR type (type), which can be one of the following:
 
-      1. single response (never detected)
-      2. response overlaps preceding response during recovery time
-      3. response overlaps preceding response during rise time
-      4. response manually detected by the user (see section [Visual Inspection and Manual Removal of Spurious Responses][])
+1. single response (never detected)
+2. response overlaps preceding response during recovery time
+3. response overlaps preceding response during rise time
+4. response manually detected by the user (see section [Visual Inspection and Manual Removal of Spurious Responses][])
 
-     For more information on how to use [eda_edr.m][], type
+For more information on how to use [eda_edr.m][], type
 
-   `>> help eda_edr` 
+`>> help eda_edr` 
 
 * Using the GUI:
 
@@ -148,24 +148,24 @@ Next, it is necessary to visually inspect the EDA signal and the detected EDRs t
 If a Matlab file (\*.mat) with the experimental conditions' definition (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions. The conditions *.mat file must include the following cell arrays (each 1-by-n): `names`, `onsets` and `durations`
 
 ```matlab
-names=cell(1,5);       % contains the name of each conditions
-onsets=cell(1,5);      % contains the onsets of every event for each conditions
-durations=cell(1,5);   % contains the duration of every event for each conditions. 
-                       % The duration vectors can contain a single entry if the 
-                       % durations are identical for all events.
+   names=cell(1,5);       % contains the name of each conditions
+   onsets=cell(1,5);      % contains the onsets of every event for each conditions
+   durations=cell(1,5);   % contains the duration of every event for each conditions. 
+                          % The duration vectors can contain a single entry if the 
+                          % durations are identical for all events. 
 
- % required details of the second condition 
- % (the same should be repeated for the every conditions)
- names{2}='cond2';      
- onsets{2}=[10 40 70 100 130];
- durations{2}=[0 0 0 0 0];
+    % required details of the second condition 
+    % (the same should be repeated for the every conditions)
+    names{2}='cond2';      
+    onsets{2}=[10 40 70 100 130];
+    durations{2}=[0 0 0 0 0];
 ```
 
 Conditions file contents and measured Electrodermal Level (EDL) can also be loaded and visualized from the GUI, using the menu **File > Import from File > Conditions**. Conditions (shaded area) displayed in the GUI may correspond to EDR onset latency criterion used to detect event-related EDR or to the duration of the event itself grouped by conditions. Use **Data > Conditions > Shade > ...** menu to switch between these two display modes.
 
 * Using the command line:
 
-    *Not available*
+    *Not possible*
 
 * Using the GUI:
 

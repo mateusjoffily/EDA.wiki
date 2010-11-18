@@ -197,16 +197,21 @@ After EDR detection and removal of spurious responses, tables of results can be 
 
    `>> eda_save_text('results_edr.txt', eda, fs, edr);` 
 
-   To generate a table of results related to events defined in the conditions file, we first need to load the conditions with the [eda_conditions.m][] function x
+   To generate a table of results related to events defined in the conditions file, first load the conditions with the [eda_conditions.m][] function
+
    `>> conds = eda_conditions(eda, fs, 'conditions_file.mat', edr);`
 
-   and then call the function [eda_save_text.m][] passing the `conds` as input argument
+   and next call the function [eda_save_text.m][] passing the `conds` as input argument
 
    `>> eda_save_text('results_edr.txt', eda, fs, edr, conds);` 
 
+    For more information on how to use [eda_save_text.m][], type
+
+   `>> help eda_save_text` 
+   
 * Using the GUI:
 
-   From the menu in the top of the GUI window, select **File> Export to FIle... > Results...**.
+   From the menu in the top of the GUI window, select **File> Export to File... > Results...**.
 
 ## <a name="download_installation" />Download and Installation</a>
 

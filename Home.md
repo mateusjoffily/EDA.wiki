@@ -3,7 +3,7 @@ ________________________________________________________________________________
 
 EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics with Matlab batch scripts (e.g. [eda_script.m][]) or through its own graphical user interface ([eda_gui.m][]).
 
-Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> terminology. The program extracts several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the experimental conditions' definitions (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
+Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> terminology. The program measures several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the experimental conditions' definitions (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and magnitude and the Electrodermal Level (EDL) for each event and group them according to the conditions.
 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
@@ -24,11 +24,11 @@ The following sections consist of the most up-to-date documentation about EDA To
 
 ## <a name="getting_started" />Getting Started</a>
 
-EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard analysis is available in [eda_script.m][]. If you chose to use the GUI, run 
+EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard analysis is available in [eda_script.m][]. If you chose to use the GUI, you should run 
 
 `>> eda_gui` 
 
-from the Matlab command line. This will open the EDA Toolbox GUI and all the functions are directly available from the interface. In certain cases, the command line option will allow for a more flexible control over the functions arguments. 
+from the Matlab command line. This will open the EDA Toolbox GUI and all the functions are directly available from the interface. In certain cases, the command line option will allow for a more flexible control of the functions arguments.
 
 The preprocessing and analysis of EDA signal involve some standard procedures that are described below:
 
@@ -83,9 +83,25 @@ The next step in the preprocessing of the EDA signal is to low-pass filter it. B
 
 * Using the GUI:
 
-   From the menu in the top of the GUI window, select **Data> EDA > Low-pass Filter**.
+   From the menu in the top of the GUI window, select **Data> EDA > Filter**.
 
 ### <a name="downsampling" />Downsampling</a> (*optional*)
+
+Sometimes, the EDA signal might have been acquired with very high sampling rate (e.g. > 1000Hz). In these cases, the user may desire to downsample the original signal in order to reduce disk space usage and improve processing time. Usually, downsampling must be performed only after low-pass filtering the signal, and care must be taken for maintaining the Shannon-Nyquist sampling theorem criterion.
+
+* Using the command line:
+
+   The function for downsampling the EDA signal is [eda_downsample.m][]. The new sampling rate requested, which must be lower than the original, is entered as the third input argument to the function (e.g. 100 Hz < fs)
+
+   `>> [eda fs] = eda_downsample(eda, fs, 100);`
+
+   The new downsampled sampled EDA signal, `eda`, and the new sampling rate, `fs`, are returned as outputs. In this example, the returned values will overwrite the original values of `eda` and `fs`. We decide for this to keep using the same variable names as input in the next processing steps and to avoid increasing the size of memory used. If the ratio between the original sampling rate (fs) and the requested sampling rate (e.g. 100 Hz) is not an integer, the new sampling rate returned by [eda_downsample.m][] will be slightly different from the requested one. For more information on how to use [eda_downsample.m][], type
+
+   `>> help eda_downsample` 
+
+* Using the GUI:
+
+   From the menu in the top of the GUI window, select **Data> EDA > Downsample**.
  
 ### <a name="automatic_edr_detection" />Automatic Detection of Electrodermal Responses (EDR)</a>
  
@@ -120,6 +136,7 @@ For further information, comments, suggestions or bug report contact <mateusjoff
 [Electrodermal Activity]:                http://en.wikipedia.org/wiki/Skin_conductance
 [Biopac]:                                      http://www.biopac.com/index.asp
 [BrainProducts]:                            http://www.brainproducts.com/index.php
+[eda_downsample.m]:                    https://github.com/mateusjoffily/EDA/blob/master/eda_downsample.m
 [eda_gui.m]:                                  https://github.com/mateusjoffily/EDA/blob/master/eda_gui.m
 [eda_filt.m]:                                  https://github.com/mateusjoffily/EDA/blob/master/eda_filt.m
 [eda_script.m]:                              https://github.com/mateusjoffily/EDA/blob/master/eda_script.m

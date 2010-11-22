@@ -33,7 +33,7 @@ The standard procedure for preprocessing and analyzing the EDA signal is describ
 
 ### <a name="data_file_conversion" />Data File Conversion</a>
 
-First, the EDA signal must be imported from the acquisition system's proprietary format to Matlab. If the data is already available in Matlab, two variables named *data* and * fs* must exist in the Matlab workspace or saved in a Matlab \*.mat file
+First, the EDA signal must be imported from the acquisition system's proprietary format to Matlab. If the data is already available in Matlab, two variables named *data* and *fs* must exist in the Matlab workspace or saved in a Matlab \*.mat file
 
 ```matlab
  data  % m-by-n matrix of EDA data (m channels by n samples)
@@ -52,7 +52,7 @@ The EDA Toolbox allows users to import data from two commercial acquisition syst
 
    `>> [data fs] = vhdr2mat;`
 
-   in the Matlab command line. A dialog box for the user to select a \*.acq or \*.vhdmr input file, respectively, will be displayed. The acquired data matrix, `data`, and its acquisition sampling rate, `fs`, will be returned as outputs. For more information on how to use them, type
+   in the Matlab command line. A dialog box for the user to select a \*.acq or \*.vhdmr input file, respectively, will be displayed. The acquired data matrix *data* and its acquisition sampling rate *fs* will be returned as outputs. For more information on how to use them, type
 
    `>> help acq2mat` 
 
@@ -74,9 +74,11 @@ The next preprocessing step is to low-pass filter the EDA signal. By default, ED
 
   `>> nChan = 1;`
 
+  `>> eda = data(nChan,:);`
+
    Next, call the `eda_filt` function using the default filtering parameters
 
-   `>> [eda filt] = eda_filt(data(nChan,:), fs, 'default');`
+   `>> [eda filt] = eda_filt(eda, fs, 'default');`
 
    If other filtering parameters are desired, a *filt* structure array can be entered as input argument instead of the string 'default'. The filtered EDA signal, *eda*, and the filter parameters used, *filt*, are returned as outputs. For more information about [eda_filt.m][] and its arguments, type
 

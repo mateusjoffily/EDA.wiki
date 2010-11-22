@@ -90,7 +90,7 @@ The next preprocessing step is to low-pass filter the EDA signal. By default, ED
 
 ### <a name="downsampling" />Downsampling</a> (*optional*)
 
-Sometimes, the EDA signal might have been acquired with very high sampling rate (e.g. > 1000Hz). In these cases, the user may desire to downsample the original signal to save disk space and increase processing speed. Usually, downsampling must be performed only after low-pass filtering the signal, and care must be taken for maintaining the [Shannon-Nyquist sampling theorem criterion][], which states that the sampling rate must be greater than twice the bandwith of the signal.
+Sometimes, the EDA signal might have been acquired with very high sampling rate (e.g. > 1000Hz). In these cases, the user may desire to downsample the original signal to save disk space and increase processing speed. Usually, downsampling must be performed only after low-pass filtering the signal, and care must be taken for maintaining the [Shannon-Nyquist sampling theorem criterion][], which states that the sampling rate *fs* must be greater than twice the bandwith of the signal.
 
 * Using the command line:
 
@@ -131,10 +131,10 @@ Next, the Electrodermal Responses (EDR) in the EDA signal can be automatically d
 Only EDRs with amplitude, slope and rise time within these threshold limits are detected by the program. Overlapping EDRs means that, if an accelerating deflection is found between a valley-peak pair, it will be assumed as two overlapping EDRs and they will be split for posterior analyses. Otherwise, the program will treat them as a single EDR. The *edr* output structure array contains the following fields: 
 
 ```matlab
-   edr.iPeaks    % EDR peaks index in the *eda* vector
-   edr.iValleyes %EDR valleys index in *eda* vector
-   edr.thresh   % threshold structure used for the EDR detection
-   edr.type    % EDR type according Bucsein's criterion
+   edr.iPeaks    % EDR peaks index in eda vector
+   edr.iValleyes % EDR valleys index in eda vector
+   edr.thresh    % Threshold structure used for EDR detection
+   edr.type      % EDR type according Bucsein's criterion
 ```
 
 The EDR type can be one of the following:

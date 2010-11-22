@@ -1,9 +1,9 @@
 #EDA Toolbox
 ______________________________________________________________________________________________________________________________
 
-EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated outputs of descriptive statistics using Matlab batch scripts (e.g. [eda_script.m][]) or through its own graphical user interface ([eda_gui.m][]).
+EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated descriptive statistics tables using Matlab batch scripts (e.g. [eda_script.m][]) or through its own graphical user interface ([eda_gui.m][]).
 
-Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> terminology. The program measures several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the experimental conditions (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency, magnitude and the Electrodermal Level (EDL) for each event, grouping them according to the conditions.
+Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> criterion. The program measures several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the experimental conditions (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and the Electrodermal Level (EDL) for each event, grouping them according to the conditions.
 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 
@@ -23,24 +23,24 @@ The following sections consist of the most up-to-date documentation about EDA To
 
 ## <a name="getting_started" />Getting Started</a>
 
-EDA Toolbox functions can be called from Matlab command line or directly from the EDA Toolbox Graphical User Interface (GUI). A batch script example with all the steps involved in a standard analysis is available in [eda_script.m][]. If you choose to use the GUI, you need to run 
+EDA Toolbox functions can be called from the Matlab command line or through the EDA Toolbox Graphical User Interface (GUI). To launch the EDA Toolbox GUI, type
 
 `>> eda_gui` 
 
-from the Matlab command line. This will open the EDA Toolbox GUI and all the functions are directly available from the interface. In certain cases, the command line option will allow for a more flexible control of the functions arguments.
+in the Matlab command line. Usually, calling the toolbox functions from the command line will allow for a more flexible control of the functions input and output arguments. A batch script example with all the steps involved in a standard analysis is available in [eda_script.m][]. 
 
-The preprocessing and analysis of EDA signal involve some standard procedures that are described below:
+The standard procedure for preprocessing and analyzing the EDA signal is described below:
 
 ### <a name="data_file_conversion" />Data File Conversion</a>
 
-EDA data must be available in the Matlab workspace or in a Matlab \*.mat file
+First, the EDA signal must be imported from the acquisition system's proprietary format to Matlab. If the data is already available in Matlab, two variables named *data* and * fs* must exist in the Matlab workspace or saved in a Matlab \*.mat file
 
 ```matlab
  data  % m-by-n matrix of EDA data (m channels by n samples)
  fs    % EDA sampling rate (Hz)
 ```
 
-If you already have your EDA data stored in a matrix named `data` and the sampling rate in a variable named `fs`, you skip to the next section [Low-pass Filtering][].
+The EDA Toolbox allows users to import data from two commercial acquisition systems' file formats: [Biopac][] and [BrainProducts][]. If you already have your data in Matlab, you can skip this section and go to [Low-pass Filtering][] section.
 
 * Using the command line:
 
@@ -52,7 +52,7 @@ If you already have your EDA data stored in a matrix named `data` and the sampli
 
    `>> [data fs] = vhdr2mat;`
 
-   in the Matlab command line. A dialog box for the user to select a \*.acq or \*.vhdmr input file, respectively, will be displayed. The acquired data matrix, `data`, and its acquisition sampling rate, `fs`, will be returned as outputs. The returned variables will be used as inputs for the next preprocessing step. For more information on how to use them, type
+   in the Matlab command line. A dialog box for the user to select a \*.acq or \*.vhdmr input file, respectively, will be displayed. The acquired data matrix, `data`, and its acquisition sampling rate, `fs`, will be returned as outputs. For more information on how to use them, type
 
    `>> help acq2mat` 
 
@@ -62,23 +62,23 @@ If you already have your EDA data stored in a matrix named `data` and the sampli
 
 * Using the GUI:
 
-   From the menu in the top of the GUI window, select **File > Import from File > Data**. In this case, \*.acq, \*.vhdmr or \*.mat input files can be selected. If a \*.mat file is chosen, it must contain a data matrix named `data` and a sampling rate scalar named `fs`.
+   From the menu in the top of the GUI window, select **File > Import from File > Data**. In this case, \*.acq, \*.vhdmr or \*.mat input files can be selected. The dialog also allows for the selection of a \*.mat file. In this case, the selected \*.mat file must contain a data matrix named *data* and the sampling rate stored in a scalar named *fs*.
 
 ### <a name="low_pass_filtering" />Low-pass Filtering</a>
 
-The next step in the preprocessing of the EDA signal is to low-pass filter it. By default, EDA Toolbox will use a 5th-order low-pass Butterworth filter with cutoff frequency at 1Hz. These parameters can be changed both from the command line or the GUI.
+The next preprocessing step is to low-pass filter the EDA signal. By default, EDA Toolbox will use a 5th-order low-pass Butterworth filter with cutoff frequency at 1Hz. But these parameters can be changed by the user both from the command line or the GUI.
 
 * Using the command line:
 
-   The function for filtering the EDA signal is [eda_filt.m][]. First, select which channel (i.e. row) from the data matrix should be filtered
+   The function for filtering the EDA signal is [eda_filt.m][]. First, select which channel (i.e. row in the *data* matrix) should be filtered
 
   `>> nChan = 1;`
 
-   Next, call the `eda_filt` function with the default filtering parameter
+   Next, call the `eda_filt` function using the default filtering parameters
 
    `>> [eda filt] = eda_filt(data(nChan,:), fs, 'default');`
 
-   If other filter configuration is desired, a `filt` structure array can be entered as input argument instead of the string 'default'. The filtered EDA signal, `eda`, and the filter parameters used, `filt`, are returned as outputs. For more information about [eda_filt.m][] and its arguments, type
+   If other filtering parameters are desired, a *filt* structure array can be entered as input argument instead of the string 'default'. The filtered EDA signal, *eda*, and the filter parameters used, *filt*, are returned as outputs. For more information about [eda_filt.m][] and its arguments, type
 
    `>> help eda_filt` 
 
@@ -88,15 +88,15 @@ The next step in the preprocessing of the EDA signal is to low-pass filter it. B
 
 ### <a name="downsampling" />Downsampling</a> (*optional*)
 
-Sometimes, the EDA signal might have been acquired with very high sampling rate (e.g. > 1000Hz). In these cases, the user may desire to downsample the original signal in order to save disk space and improve processing time. Usually, downsampling must be performed only after low-pass filtering the signal, and care must be taken for maintaining the [Shannon-Nyquist sampling theorem criterion][] (i.e. the sampling rate must be greater than twice the bandwith of the signal).
+Sometimes, the EDA signal might have been acquired with very high sampling rate (e.g. > 1000Hz). In these cases, the user may desire to downsample the original signal to save disk space and increase processing speed. Usually, downsampling must be performed only after low-pass filtering the signal, and care must be taken for maintaining the [Shannon-Nyquist sampling theorem criterion][], which states that the sampling rate must be greater than twice the bandwith of the signal.
 
 * Using the command line:
 
-   The function for downsampling the EDA signal is [eda_downsample.m][]. The new sampling rate requested, which must be lowyer than the original, is entered as the third input argument to the function (e.g. 100 Hz < fs, but any other value could be used)
+   The function for downsampling the EDA signal is [eda_downsample.m][]. The new sampling rate requested, which must be lower than the original, is passed as the third input argument to the function (e.g. 100 Hz. In this example, 100 must be lower than the original value of *fs*)
 
    `>> [eda fs] = eda_downsample(eda, fs, 100);`
 
-   The new downsampled EDA signal, `eda`, and the new sampling rate, `fs`, are returned as outputs. In this example, the returned values will overwrite the initial `eda` and `fs` values. We decided for this procedure to keep using the same variable names in every processing step and to avoid vreating new variables. If the ratio between the original sampling rate (fs) and the requested sampling rate (e.g. 100 Hz) isnot an integer, the new sampling rate will be slightly different from the requested one. For more information on how to use [eda_downsample.m][], type
+   The new downsampled EDA signal, *eda*, and the new sampling rate, *fs*, are returned as outputs. Note that, in this example, the returned values will overwrite the original *eda* and *fs* values. If the ratio between the original sampling rate *fs* and the requested sampling rate (e.g. 100 Hz) is not an integer, the new sampling rate *fs* will be slightly different from the requested one. For more information on how to use [eda_downsample.m][], type
 
    `>> help eda_downsample` 
 
@@ -106,7 +106,7 @@ Sometimes, the EDA signal might have been acquired with very high sampling rate 
  
 ### <a name="automatic_edr_detection" />Automatic Detection of Electrodermal Responses (EDR)</a>
 
-The next step is to automatically detect the Electrodermal Responses (EDR) in the EDA signal. First, the program calculate the approximate first time-derivative of the filtered EDA signal, using a difference function. The onset (valley) and peak of the EDRs are automatically detected when the first derivative changes sign. Onsets are identified by a negative to positive zero crossing, while peaks are identified by a positive to negative zero crossing. The EDR amplitude is calculated as the difference between the EDA signal amplitude at peak and onset times. The rise time is the interval between the onset and the peak time of the EDR. The slope is the rate of change of EDR amplitude, and it is calculated as the ratio between the EDR amplitude and its rise time. 
+Next, the Electrodermal Responses (EDR) in the EDA signal can be automatically detected by the program. First, the approximate first time-derivative of the filtered EDA signal is calculated using a difference function. The onset (valley) and peak of the EDRs are automatically detected when the first derivative changes sign. Onsets are identified by a negative to positive zero crossing, while peaks are identified by a positive to negative zero crossing. The EDR amplitude is calculated as the difference between the EDA signal amplitude at peak and onset times. The rise time is the interval between the onset and the peak time of the EDR. The slope is the rate of change of the EDR amplitude, and it is calculated as the ratio between the EDR amplitude and its rise time. 
 
 * Using the command line:
 
@@ -114,7 +114,7 @@ The next step is to automatically detect the Electrodermal Responses (EDR) in th
 
    `>> edr = eda_edr(eda, fs);`
 
-   A structure array with threshold values for EDR detection can be passed as a third input argument to the function. By default, the following values are used as threshold
+   A structure array with the threshold values used for EDRs detection can be passed as a third input argument to the function. If nothing is specified, the following threshold values are used as default
 
 ```matlab
    thresh_def.amp.min      = 0.02;  % EDR amplitude minimum value
@@ -126,7 +126,16 @@ The next step is to automatically detect the Electrodermal Responses (EDR) in th
    thresh_def.overlap      = false; % Detect EDRs overlapping
 ```
 
-Only EDRs within these threshold levels are detected by the program. Overlapping EDRs means that, if an accelerating deflection is found between a valley-peak pair, it will be assumed to be two overlapping EDRs and they will be treated separately by the program. Otherwise, the program will treat it as a single EDR. The `edr` output structure array contains the following information: EDR peaks index in the ´eda´ vector (iPeaks), EDR valleys index in ´eda´ vector (iValleys), EDR detection threshold used (thresh) and EDR type (type), which can be one of the following:
+Only EDRs with amplitude, slope and rise time within these threshold limits are detected by the program. Overlapping EDRs means that, if an accelerating deflection is found between a valley-peak pair, it will be assumed as two overlapping EDRs and they will be split for posterior analyses. Otherwise, the program will treat them as a single EDR. The *edr* output structure array contains the following fields: 
+
+```matlab
+   edr.iPeaks    % EDR peaks index in the *eda* vector
+   edr.iValleyes %EDR valleys index in *eda* vector
+   edr.thresh   % threshold structure used for the EDR detection
+   edr.type    % EDR type according Bucsein's criterion
+```
+
+The EDR type can be one of the following:
 
 1. single response (never detected)
 2. response overlaps preceding response during recovery time
@@ -143,11 +152,11 @@ For more information on how to use [eda_edr.m][], type
 
 ### <a name="visual_inspection" />Visual Inspection and Manual Removal of Spurious Responses</a>
 
-Next, it is necessary to display the filtered EDA signal to monitor the quality of the recorded signal (actually, this should have been done just after the [Data File Conversion][]) and inspect the detected EDRs in order to remove any spurious response that might has been detected. For this purpose, the EDA graphical user interface (GUI) should be used. It offers a friendly interface for visualization of the EDA signal, detected EDRs, Electrodermal Level (EDL) and experimental conditions.
+Next, it is necessary to inspect the filtered EDA signal and control the automatically detected EDRs in order to remove any spurious response that might has been detected. This can only be done through the EDA graphical user interface (GUI). It offers a friendly interface for visualization of the EDA signal and manual edition of the detected EDRs.
 
-Each EDR is identified in the plot by a pair of valley (blue dot) and peak (red dot) in the plot. Clicking with the mouse over the plot allows for different operations to be performed. A left-click with he mouse over the EDA plot allows the manual addition or removal of an EDR. A right-click over a detected EDR will display a dialog box with a summary of the EDR parameters.
+Each EDR is identified in the plot by a pair of valley (blue dot) and peak (red dot). Left-clicking with the mouse over the EDA signal plot allows the manual addition or removal of EDRs. A right-click over a detected EDR will open a message box with a summary of the selected EDR parameters (index, amplitude, slope, rise time, etc).
 
-If a Matlab file (\*.mat) with the experimental conditions (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and magnitude and the EDL for each event. The conditions file must include the three cell arrays (each 1-by-n) named `names`, `onsets` and `durations`
+Additionally, if a Matlab file (\*.mat) with the experimental conditions (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and the EDL for each event, and allow their visualization in the GUI together with the conditions onsets and durations. The conditions file must include three cell arrays (each 1-by-n) named *names*, *onsets* and *durations*
 
 ```matlab
    names=cell(1,5);       % contains the name of each conditions
@@ -156,32 +165,32 @@ If a Matlab file (\*.mat) with the experimental conditions (i.e. names, onsets a
                           % The duration vectors can contain a single entry if the 
                           % durations are identical for all events. 
 
-    % required details of the second condition 
-    % (the same should be repeated for the every conditions)
-    names{2}='cond2';      
-    onsets{2}=[10 40 70 100 130];
-    durations{2}=[0 0 0 0 0];
+   % For instance, required details of the second condition could be
+   % (the same should be done for the every conditions)
+   names{2}='cond2';      
+   onsets{2}=[10 40 70 100 130];
+   durations{2}=[0 0 0 0 0];
 ```
 
-Conditions file can be imported to the GUI, using the menu **File > Import from File > Conditions**. Conditions are displayed as shaded areas behind the EDA signal. The shaded area related to each event of a condition may correspond to the EDR onset latency window or  to the full duration of the event itself. To switch between these two display modes, use the menu **Data > Conditions > Shade > ...**. Right-clicking with the mouse on top of the conditions' shaded area will open a context menu that allows switch between conditions.
+Conditions file can be imported to the GUI, using the menu **File > Import from File > Conditions**. Conditions are displayed as shaded areas on top of the EDA signal. The shaded area related to each event of a condition may correspond to the EDR onset latency window or to the full duration of the event itself. To switch between these two display modes, use the menu **Data > Conditions > Shade > ...**. Right-clicking with the mouse on top of the conditions' shaded area, a context menu will open that allows switch to another conditions.
 
 * Using the command line:
 
-    *Not possible*
+    *Not available*
 
 * Using the GUI:
 
-   The EDA GUI function is [eda_gui.m][]. In Matlab command line, type
+   The EDA GUI function is [eda_gui.m][]. If *eda* and *fs* variables are already loaded in the Matlab workspace, type
 
    `>> eda_gui(eda, fs);`
 
-   If `eda` and `fs` variables are already in the Matlab workspace. Otherwise, type simply
+   Matlab command line. Otherwise, type
 
    `>> eda_gui;`
 
-    The variables `eda` and `fs` can be imported from a file using the menu **File > Import from File > Data**
+   and the variables *eda* and *fs* will need to be imported from a file using the menu **File > Import from File > Data**
 
-    After removing any spurious response, the user needs to save the changed data to a file, **File > Export to File > Data**, or to export the updated variables (`eda`, `filt`, `edr`, `conds`) to the Matlab workspace, **File > Export to MATLAB workspace> ...**
+    After making any change to the data or detected EDRs, the user needs to save them to a new file, using the GUI menu **File > Export to File > Data**, or to export the changed variables (*eda*, *filt*, *edr* and/or *conds*) to the Matlab workspace, using the GUI menu **File > Export to MATLAB workspace> ...**
 
     For more information on how to use [eda_gui.m][], type
 
@@ -189,21 +198,21 @@ Conditions file can be imported to the GUI, using the menu **File > Import from 
    
 ### <a name="descriptive_statistics" />Descriptive Statistics</a>
 
-After EDR detection and removal of spurious responses, tables of results can be generated in text format. Two types of tables are possible: one that includes only a list of the detected EDRs and its parameters (valley time, tpeak time, amplitude, rise time, slope and EDR type); and another that the requires the conditions file and generates results grouped by events. In the second case, information regarding 'condition name', 'EDRs onset', 'duration of the event', 'latency window for the event', 'index of the detected EDRs', 'number of detected EDR', 'minimum EDR aplitude', 'maximum EDR amplitude', 'mean EDR amplitude' and 'EDL' are listed for each event defined in the conditions file.
+After the EDRs have been correctly detected in the EDA signal, tables of results can be generated by the program in text format. Two types of tables are possible: one that includes only the list of detected EDRs and its parameters (*valley time*, *peak time*, *amplitude*, *rise time*, *slope* and *type*); and another that includes the results grouped by conditions (but requires the conditions file to be provided). If the conditions file is provided, the table of results will include the following information for every event defined in the conditions file: *Condition name*, *Event onset*, *Event duration*, *Event latency window*, *Index of EDRs detected during the event*, '*number of detected EDRs during the event*, *Minimum EDR amplitude during the event*, *Maximum EDR amplitude during the event*, *Mean EDR amplitude during the event* and *EDL during the event*.
 
 * Using the command line:
 
    The function for generating tables of results in text format is [eda_save_text.m][]. To generate a table listing only the EDRs detected and their parameters
 
-   `>> eda_save_text('results_edr.txt', eda, fs, edr);` 
+   `>> eda_save_text(eda, fs, edr);` 
 
-   To generate a table of results related to events defined in the conditions file, first load the conditions with the [eda_conditions.m][] function
+   To generate a table of results grouped by conditions: first, load the conditions using the function [eda_conditions.m][]
 
-   `>> conds = eda_conditions(eda, fs, 'conditions_file.mat', edr);`
+   `>> conds = eda_conditions(eda, fs, [], edr);`
 
-   and next call the function [eda_save_text.m][] passing the `conds` as input argument
+   and next call the function [eda_save_text.m][] passing the *conds* as input argument
 
-   `>> eda_save_text('results_edr.txt', eda, fs, edr, conds);` 
+   `>> eda_save_text(eda, fs, edr, conds);` 
 
     For more information on how to use [eda_save_text.m][], type
 

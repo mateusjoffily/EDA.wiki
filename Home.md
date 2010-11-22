@@ -76,7 +76,7 @@ The next preprocessing step is to low-pass filter the EDA signal. By default, ED
 
   `>> eda = data(nChan,:);`
 
-   Next, call the `eda_filt` function using the default filtering parameters
+   Next, call the [eda_filt.m][] function using the default filtering parameters
 
    `>> [eda filt] = eda_filt(eda, fs, 'default');`
 

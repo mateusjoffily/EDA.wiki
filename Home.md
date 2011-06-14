@@ -1,9 +1,9 @@
 #EDA Toolbox
 ______________________________________________________________________________________________________________________________
 
-EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. The EDA Toolbox allows users to import data from commercial acquisition systems ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated descriptive statistics tables using Matlab batch scripts (e.g. [eda_script.m][]) or through its own graphical user interface ([eda_gui.m][]).
+EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. Users can import data from proprietary file formats ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated descriptive statistics tables using the toolbox own graphical user interface ([eda_gui.m][]) or command line batch scripts (e.g. [eda_script.m][]).
 
-Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> criterion. The program measures several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the experimental conditions (i.e. names, onsets and durations) is provided, the program will also measure the EDR's latency and the Electrodermal Level (EDL) for each event, grouping them according to the conditions.
+Currently, the EDA Toolbox automatically detects Electrodermal Responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> criterion. The program measures several parameters from the detected EDRs: amplitude, rise time and slope. If a Matlab file (\*.mat) with the experimental conditions (i.e. names, onsets and durations) is provided, the program will also calculate the EDR's latency and the Electrodermal Level (EDL) for each event, grouping them according to the conditions.
 
 The following sections consist of the most up-to-date documentation about EDA Toolbox:
 

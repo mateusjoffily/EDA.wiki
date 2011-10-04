@@ -90,7 +90,7 @@ The next preprocessing step is to low-pass filter the EDA signal. By default, ED
 
 ### <a name="downsampling" />Downsampling</a> (*optional*)
 
-Sometimes, the EDA signal might have been acquired with very high sampling rate (e.g. > 1000Hz). In these cases, the user may desire to downsample the original signal to save disk space and increase processing speed. Usually, downsampling must be performed only after low-pass filtering the signal, and care must be taken for maintaining the [Shannon-Nyquist sampling theorem criterion][], which states that the sampling rate *fs* must be greater than twice the bandwith of the signal.
+Eventually, the EDA signal might have been acquired with very high sampling rate (e.g. > 1000Hz). In these cases, the user may desire to downsample the original signal to save disk space and increase processing speed. Usually, downsampling must be performed only after low-pass filtering the signal, and care must be taken for maintaining the [Shannon-Nyquist sampling theorem criterion][], which states that the sampling rate *fs* must be greater than twice the bandwith of the signal.
 
 * Using the command line:
 

@@ -14,6 +14,7 @@ The following sections consist of the most up-to-date documentation about EDA To
     * [Automatic Detection of Electrodermal Responses (EDR)][]
     * [Visual Inspection and Manual Removal of Spurious Responses][] 
     * [Descriptive Statistics][]
+    * [Batch File Scripting][]
 * [Download and Installation][]
 * [Compatibility and Requirements][]
 * [Development History][]
@@ -224,6 +225,10 @@ After the EDRs have been correctly detected in the EDA signal, tables of results
 
    From the menu in the top of the GUI window, select **File> Export to File... > Results...**.
 
+## <a name="batch_file_scripting" />Batch File Scripting</a>
+
+The following code [eda_script.m][] provides an example of batch file scripting in order to automatize the analysis of EDA data including all the processing steps described below. 
+
 ## <a name="download_installation" />Download and Installation</a>
 
 The last version of EDA Toolbox can be downloaded from [[https://github.com/mateusjoffily/EDA]]. 
@@ -266,6 +271,7 @@ For further information, comments, suggestions or bug report contact <mateusjoff
 [Automatic Detection of Electrodermal Responses (EDR)]:             https://github.com/mateusjoffily/EDA/wiki/Home#automatic_edr_detection
 [Visual Inspection and Manual Removal of Spurious Responses]:     https://github.com/mateusjoffily/EDA/wiki/Home#visual_inspection
 [Descriptive Statistics]:                                                    https://github.com/mateusjoffily/EDA/wiki/Home#descriptive_statistics
+[Batch File Scripting]:                                                    https://github.com/mateusjoffily/EDA/wiki/Home#batch_file_scripting
 [Download and Installation]:             https://github.com/mateusjoffily/EDA/wiki/Home#download_installation
 [Compatibility and Requirements]:    https://github.com/mateusjoffily/EDA/wiki/Home#compatibility_requirements
 [Development History]:                    https://github.com/mateusjoffily/EDA/wiki/Home#development_history

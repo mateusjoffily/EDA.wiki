@@ -1,7 +1,7 @@
 #EDA Toolbox
 ______________________________________________________________________________________________________________________________
 
-EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. Users can import data from proprietary file formats ([Biopac][] and [BrainProducts][]), preprocess, analyze and generated descriptive statistics tables using the toolbox's graphical user interface ([eda_gui.m][]) or command-line batch scripts (e.g. [eda_script.m][]).
+EDA is a [Matlab][] toolbox distributed under the free [GNU GPL][] license for [Electrodermal Activity][] (EDA) processing and analysis. Users can import data from proprietary file formats ([Biopac][] and [BrainProducts][]), preprocess, analyze and generate tables of descriptive statistics using the toolbox's graphical user interface ([eda_gui.m][]) or command-line batch scripts (e.g. [eda_script.m][]).
 
 Currently, the EDA Toolbox automatically detects electrodermal responses (EDRs) in the EDA signal and classify them according to Bucsein's<sup>[1][]</sup> criterion. The program measures several parameters from the detected EDRs: amplitude, rise time and slope. When a matlab file (\*.mat) with the experimental conditions (i.e. names, onsets and durations) is provided, the program also calculates the EDR's latency and the electrodermal level (EDL) of every event and groups them according to the conditions.
 
@@ -154,7 +154,7 @@ For more information on how to use [eda_edr.m][], type
 
 ### <a name="visual_inspection" />Visual Inspection and Manual Removal of Spurious Responses</a>
 
-Next, it is necessary to inspect the filtered EDA signal and control the automatically detected EDRs in order to remove any spurious response that might has been detected. This can only be done through the EDA graphical user interface (GUI). It offers a friendly interface for visualization of the EDA signal and manual edition of the detected EDRs.
+Next, it is necessary to inspect the filtered EDA signal and control for any spurious EDR that might have been automatically detected. This can only be done through the EDA graphical user interface (GUI). It offers an interactive interface for visualization of the EDA signal and manually detection/removal of EDRs.
 
 Each EDR is identified in the plot by a pair of valley (blue dot) and peak (red dot). Left-clicking with the mouse over the EDA signal plot allows the manual addition or removal of EDRs. A right-click over a detected EDR will open a message box with a summary of the selected EDR parameters (index, amplitude, slope, rise time, etc).
 
@@ -192,7 +192,7 @@ Conditions file can be imported to the GUI, using the menu **File > Import from 
 
    and the variables *eda* and *fs* will need to be imported from a file using the menu **File > Import from File > Data**
 
-    After making any change to the data or detected EDRs, the user needs to save them to a new file, using the GUI menu **File > Export to File > Data**, or to export the changed variables (*eda*, *filt*, *edr* and/or *conds*) to the Matlab workspace, using the GUI menu **File > Export to MATLAB workspace> ...**
+   After making any change to the data or detected EDRs, the user needs to save them to a new file, using the GUI menu **File > Export to File > Data**, or to export the changed variables (*eda*, *filt*, *edr* and/or *conds*) to the Matlab workspace, using the GUI menu **File > Export to MATLAB workspace> ...**
 
     For more information on how to use [eda_gui.m][], type
 

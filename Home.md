@@ -194,7 +194,7 @@ Conditions file can be imported to the GUI, using the menu **File > Import from 
 
    After making any change to the data or detected EDRs, the user needs to save them to a new file, using the GUI menu **File > Export to File > Data**, or to export the changed variables (*eda*, *filt*, *edr* and/or *conds*) to the Matlab workspace, using the GUI menu **File > Export to MATLAB workspace> ...**
 
-    For more information on how to use [eda_gui.m][], type
+   For more information on how to use [eda_gui.m][], type
 
    `>> help eda_gui` 
    

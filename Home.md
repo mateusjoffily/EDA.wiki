@@ -40,7 +40,7 @@ First, the EDA signal must be imported from the acquisition system's proprietary
  fs    % EDA sampling rate (Hz)
 ```
 
-The EDA Toolbox allows users to import data from two commercial acquisition systems' file formats: [Biopac][] and [BrainProducts][]. If you already have your data in Matlab, you can skip this section and go to [Low-pass Filtering][] section.
+The EDA Toolbox allows users to import data from two commercial acquisition systems' file formats: [Biopac][] (AcqKnowledge 3.9.x or below) and [BrainProducts][]. If you already have your data in Matlab, you can skip this section and go to [Low-pass Filtering][] section.
 
 * Using the command line:
 

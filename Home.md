@@ -227,7 +227,7 @@ After the EDRs have been correctly detected in the EDA signal, tables of results
 
 ### <a name="batch_file_scripting" />Batch File Scripting</a>
 
-The following code [eda_script.m][] provides an example of batch file scripting to automatize the analysis of EDA data including all the processing steps described below. It should be modified according to individual needs.
+The following code [eda_script.m][] provides an example of batch file scripting to automatize the analysis of EDA data including all the processing steps described above. It should be modified according to individual needs.
 
 ## <a name="download_installation" />Download and Installation</a>
 

@@ -139,7 +139,7 @@ Only EDRs with amplitude, slope and rise time within these threshold limits are 
 
 The EDR type can be one of the following:
 
-1. single response (never detected)
+1. single response (never happens in practice)
 2. response overlaps preceding response during recovery time
 3. response overlaps preceding response during rise time
 4. response manually detected by the user (see section [Visual Inspection and Manual Removal of Spurious Responses][])

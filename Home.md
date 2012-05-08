@@ -237,6 +237,8 @@ To install EDA Toolbox, extract the content of the downloaded *.zip file to a fo
 
 `>> addpath('EDAfullpath')`.
 
+To use [vhdmr2mat.m][] to convert files from Brain Products Vision Recorder format (\*.vhdmr) () to Matlab format (*.mat), you will need to have [EEGLAB][] software installed.
+
 ## <a name="compatibility_requirements" />Compatibility and Requirements</a>
 
 EDA Toolbox has been developed on Matlab 7.5 (R2007b) under Windows XP operating system. It requires Matlab Signal Processing toolbox to be installed.
@@ -278,5 +280,6 @@ For further information, comments, suggestions or bug report contact <mateusjoff
 [References]:                                  https://github.com/mateusjoffily/EDA/wiki/Home#references
 [wiki]:                                             http://en.wikipedia.org/wiki/Wiki
 [Shannon-Nyquist sampling theorem criterion]: http://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem
+[EEGLAB]: http://sccn.ucsd.edu/eeglab/
 
 [1]:                                                https://github.com/mateusjoffily/EDA/wiki/Home#ref_bucsein1992

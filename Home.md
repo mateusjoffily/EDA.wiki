@@ -45,7 +45,7 @@ The EDA Toolbox allows users to import data from two commercial acquisition syst
 
 * Using the command line:
 
-   EDA Toolbox offers two functions for file conversion: [acq2mat.m][] and [vhdmr2mat.m][]. The first one converts files from Biopac Acknowledge format (\*.acq) to Matlab format (\*.mat). The second one converts from Brain Products Vision Recorder format (\*.vhdmr) () to Matlab format (*.mat). To use these functions, type
+   EDA Toolbox offers two functions for file conversion: [acq2mat.m][] and [vhdmr2mat.m][]. The first one converts files from Biopac Acknowledge format (\*.acq) to Matlab format (\*.mat). The second one converts from Brain Products Vision Recorder format (\*.vhdmr) () to Matlab format (*.mat). In order to use [vhdmr2mat.m][], you will need to have [EEGLAB][] software installed. To use these functions, type
 
    `>> [data fs] = acq2mat;`
 

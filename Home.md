@@ -41,7 +41,9 @@ First, the EDA signal must be imported from the acquisition system's proprietary
  fs    % EDA sampling rate (Hz)
 ```
 
-The EDA Toolbox allows users to import data from two commercial acquisition systems' file formats: [Biopac][] (AcqKnowledge 3.9.x or below) and [BrainProducts][]. If you already have your data in Matlab, you can skip this section and go to [Low-pass Filtering][] section.
+The EDA Toolbox allows users to import data from two commercial acquisition systems' file formats: [Biopac][] (AcqKnowledge 3.9.x or below) and [BrainProducts][]. If you already have your data in Matlab, you can skip this section and go to [Low-pass Filtering][] section. 
+
+Notice that the script [acqmat2mat.m][] is also available to transform data already saved in Matlab format (\*.mat). This is useful to transform data matrices saved in Matlab format (\*.mat) by Acknowledge software (later than 3.9.x) to the format used by EDA Toolbox. 
 
 * Using the command line:
 
@@ -265,6 +267,7 @@ For further information, comments, suggestions or bug report contact <mateusjoff
 [eda_save_text.m]:                        https://github.com/mateusjoffily/EDA/blob/master/eda_save_text.m
 [eda_script.m]:                              https://github.com/mateusjoffily/EDA/blob/master/eda_script.m
 [acq2mat.m]:                                 https://github.com/mateusjoffily/EDA/blob/master/acq2mat.m
+[acqmat2mat.m]:                                 https://github.com/mateusjoffily/EDA/blob/master/acqmat2mat.m
 [vhdmr2mat.m]:                              https://github.com/mateusjoffily/EDA/blob/master/vhdmr2mat.m
 [Getting Started]:                            https://github.com/mateusjoffily/EDA/wiki/Home#getting_started
 [Data File Conversion]:                    https://github.com/mateusjoffily/EDA/wiki/Home#data_file_conversion

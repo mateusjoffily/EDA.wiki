@@ -43,7 +43,7 @@ First, the EDA signal must be imported from the acquisition system's proprietary
 
 The EDA Toolbox allows users to import data from two commercial acquisition systems' file formats: [Biopac][] (AcqKnowledge 3.9.x or below) and [BrainProducts][]. If you already have your data in Matlab, you can skip this section and go to [Low-pass Filtering][] section. 
 
-Notice that the script [acqmat2mat.m][] is also available to transform data already saved in Matlab format (\*.mat). This is useful to transform data matrices saved in Matlab format (\*.mat) by Acknowledge software (later than 3.9.x) to the format used by EDA Toolbox. 
+**Note**: The script [acqmat2mat.m][] is also available to transform generic data saved in Matlab format (\*.mat) to the data matrix format used by the EDA Toolbox. This is useful to transform data exported from Acknowledge software (later than 3.9.x) in Matlab format (\*.mat) to the data matrix format used by the EDA Toolbox. 
 
 * Using the command line:
 
